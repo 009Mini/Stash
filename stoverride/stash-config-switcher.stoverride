@@ -1,0 +1,40 @@
+name: Stash 配置转换
+desc: |-
+  使用此覆写会覆盖原配置对应字段的内容
+  作者: @007Mini
+  最后更新时间: 2026-11-16 13:01:00
+icon: https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/%24tash.png
+
+proxy-groups: #!replace
+  - {name: Manual, icon: 'https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/%24tash.png', type: select, include-all: true, proxies: [HongKong, United States, Singapore, Japan, Taiwan, Others]}
+  - {name: Final, icon: 'https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/friestash.png', type: select, proxies: [Manual, HongKong, United States, Singapore, Japan, Taiwan, Others]}
+  - {name: HongKong, icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png', type: url-test, interval: 300, include-all: true, filter: "(?i)🇭🇰|香港|(\b(HK|Hong)\b)"}
+  - {name: United States, icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png', type: url-test, interval: 300, include-all: true, filter: "(?i)🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b)"}
+  - {name: Singapore, icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png', type: url-test, interval: 300, include-all: true, filter: "(?i)🇸🇬|新加坡|狮|(\b(SG|Singapore)\b)"}
+  - {name: Japan, icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png', type: url-test, interval: 300, include-all: true, filter: "(?i)🇯🇵|日本|东京|(\b(JP|Japan)\b)"}
+  - {name: Taiwan, icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/China.png', type: url-test, interval: 300, include-all: true, filter: "(?i)🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b)"}
+  - {name: Others, icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/European_Union.png', type: url-test, interval: 300, include-all: true, filter: "^(?!.*(剩余|距离|套餐|官网|港|台|日|新|狮|獅|荷|美|HK|US|TW|JP|SG|Hong|Tai|Japan|Singapore|States))"}
+
+rule-providers: #!replace
+  Direct: {behavior: classical, format: text, interval: 86400, url: 'https://github.com/Repcz/Tool/raw/X/Stash/Rules/Direct.list'}
+  Lan: {behavior: classical, format: text, interval: 86400, url: 'https://github.com/Repcz/Tool/raw/X/Stash/Rules/Lan.list'}
+  Reject: {behavior: classical, format: text, interval: 86400, url: 'https://github.com/Repcz/Tool/raw/X/Stash/Rules/Reject.list'}
+
+dns: #!replace
+  fake-ip-filter:
+    - '+.tailscale.com'
+    - '+.tailscale.io'
+    - '+.ts.net'
+    - '+.derp.tailscale.com'
+
+rules: #!replace
+  - PROCESS-NAME,tailscaled.exe,DIRECT
+  - IP-CIDR,100.64.0.0/10,DIRECT
+  - DOMAIN-SUFFIX,tailscale.com,DIRECT
+  - DOMAIN-SUFFIX,tailscale.io,DIRECT
+  - DOMAIN-SUFFIX,ts.net,DIRECT
+  - RULE-SET,Direct,DIRECT
+  - RULE-SET,Reject,REJECT
+  - RULE-SET,Lan,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,Final
