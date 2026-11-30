@@ -33,5 +33,8 @@ rules: #!replace
   - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - DOMAIN-SUFFIX,tailscale.io,DIRECT
   - DOMAIN-SUFFIX,ts.net,DIRECT
+  - RULE-SET,Direct,DIRECT
+  - RULE-SET,Reject,REJECT
+  - RULE-SET,Lan,DIRECT
   - GEOIP,CN,DIRECT
   - MATCH,Final
