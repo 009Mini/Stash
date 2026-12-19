@@ -6,7 +6,7 @@
 
 ![Client](https://img.shields.io/badge/Client-Stash-6f42c1?style=flat-square)
 ![Type](https://img.shields.io/badge/Type-Override-2ea44f?style=flat-square)
-![Updated](https://img.shields.io/badge/Updated-2026--12--11-lightgrey?style=flat-square)
+![Updated](https://img.shields.io/badge/Updated-2026--12--19-lightgrey?style=flat-square)
 
 [快速导入](#快速导入) · [内容](#内容) · [目录结构](#目录结构) · [使用说明](#使用说明)
 
@@ -17,6 +17,7 @@
 | 项目 | 文件 | 链接 | 说明 |
 | --- | --- | --- | --- |
 | 覆写配置 | `stoverride/stash-config-switcher.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/stash-config-switcher.stoverride) | Stash → 配置 → 覆写，从 URL 添加 |
+| 波点音乐 | `stoverride/bodian-music.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/bodian-music.stoverride) | 波点音乐会员调试、去广告、下载等 |
 | 云闪付去广告 | `rules/domain/unionpay-ads.list` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/rules/domain/unionpay-ads.list) | 独立规则集，按需引用 |
 | Spotify IP | `rules/ipcidr/spotify.list` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/rules/ipcidr/spotify.list) | 独立 IP-CIDR 规则集，按需引用 |
 
@@ -34,6 +35,14 @@
 - 规则：Tailscale 直连、`Direct` / `Reject` / `Lan`、`GEOIP,CN`、`Final`
 
 > 文件中的 `#!replace` 会整段替换对应字段，不是合并。导入前建议备份现有配置，避免覆盖自定义分组或规则。
+
+`bodian-music.stoverride` 为波点音乐相关覆写，脚本通过仓库内的 `scripts/bdyy.js` 提供；已排除 `play/music/v2/audioUrl` 与 `checkRight` 的匹配，避免正常歌曲地址被替换为提示音。
+
+### 脚本
+
+| 文件 | 内容 |
+| --- | --- |
+| `scripts/bdyy.js` | 波点音乐响应脚本，来源于 [WeiGiegie/666](https://github.com/WeiGiegie/666) |
 
 ### 规则集
 
@@ -54,7 +63,10 @@ Stash/
 │   │   └── unionpay-ads.list
 │   └── ipcidr/
 │       └── spotify.list
+├── scripts/
+│   └── bdyy.js
 └── stoverride/
+    ├── bodian-music.stoverride
     └── stash-config-switcher.stoverride
 ```
 
@@ -70,6 +82,7 @@ Stash/
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-12-19 | 新增波点音乐覆写 `bodian-music.stoverride` 与脚本 `scripts/bdyy.js` |
 | 2026-12-11 | 补全 README；修正作者署名为 `@009Mini`；验证外部资源链接 |
 
 ## 免责声明

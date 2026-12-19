@@ -1,0 +1,58 @@
+name: |-
+  波点音乐
+desc: |-
+  波点音乐 会员调试 + 去广告 + 下载功能 + 付费专辑解锁
+  修复内容: 排除 audioUrl / checkRight 匹配，解决播放歌曲只剩提示音的问题
+  作者: @009Mini
+  脚本来源: https://github.com/WeiGiegie/666
+icon: |-
+  https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BodianMusic.png
+category: |-
+  VIP
+
+http:
+
+  mitm:
+    - "tmeadcomm.y.qq.com"
+    - "bd-api.kuwo.cn"
+    - "*.kuwo.*"
+    - "ad.tencentmusic.com"
+    - "*.l.qq.com"
+    - "39.156.123.46:443"
+    - "bd-api.kuwo.com"
+    - "39.156.123.46"
+    - "39.156.12*.*:443"
+    - "h5app.kuwo.cn"
+    - "bodianimgcdn.kuwo.cn"
+    - "h5s.kuwo.cn"
+    - "39.156.121.20:443"
+    - "111.30.171.170:443"
+    - "39.156.121.21:443"
+    - "101.42.133.54:443"
+    - "ab-bodian.kuwo.cn"
+    - "39.156.121.65:443"
+    - "39.156.121.*:443"
+    - "bd-api.kuwo.cn:443"
+    - "ab-bodian.kuwo.cn:443"
+    - "39.156.121.60:80"
+    - "xs.gdt.qq.com"
+
+  url-rewrite:
+    - >-
+      ^https?:\/\/tmeadcomm.y.qq.com\/ - reject-200
+
+  script:
+# > 波点音乐 会员调试 + 去广告 + 下载功能 + 付费专辑解锁
+    - match: ^https?:\/\/(?:(?:bd-api|h5app|bodianyin|ab-bodian)\.kuwo\.cn\/(?:api\/(?:ucenter\/users\/(?:pub|login)|play\/advert\/info|service\/(?:music\/(?:info|download\/(?:info|config))|home\/module|global\/config\/(?:scene|vipEnter)|banner\/positions|advert\/config)|search\/topic\/word\/list|pay\/(?:vip\/(?:invitation\/(?:assist\/popup|swell)|lowPriceText)|sp\/actVip|audition\/url)|advert\/free\/config|popup\/start\/info|abtest\/ui\/info|rec\/feed)|abtest\/ui\/info)|us\.l\.qq\.com\/exapp|xs\.gdt\.qq\.com\/style_factory\/template_list)
+      # 不匹配 play/music/v2/audioUrl 与 checkRight，避免 bdyy.js 将正常歌曲地址替换为 11 秒提示音
+      name: "bdyy_6"
+      type: response
+      require-body: true
+      max-size: -1
+      timeout: 60
+
+script-providers:
+  "bdyy_6":
+    url: https://raw.githubusercontent.com/009Mini/Stash/main/scripts/bdyy.js
+    interval: 86400
+
