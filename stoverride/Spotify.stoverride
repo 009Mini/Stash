@@ -1,4 +1,3 @@
-# Cloudflare Worker: https://spotify.friends545-eye.workers.dev
 name: Spotify
 desc: |-
   移除播放广告，恢复歌手列表的正常展示
