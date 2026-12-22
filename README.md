@@ -18,6 +18,7 @@
 | --- | --- | --- | --- |
 | 覆写配置 | `stoverride/stash-config-switcher.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/stash-config-switcher.stoverride) | Stash → 配置 → 覆写，从 URL 添加 |
 | 波点音乐 | `stoverride/bodian-music.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/bodian-music.stoverride) | 波点音乐会员调试、去广告、下载等 |
+| Spotify Dev | `stoverride/spotify-dev.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/spotify-dev.stoverride) | Spotify 去广告与 Premium 响应改写；需先部署 Worker 并替换地址 |
 | 云闪付去广告 | `rules/domain/unionpay-ads.list` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/rules/domain/unionpay-ads.list) | 独立规则集，按需引用 |
 | Spotify IP | `rules/ipcidr/spotify.list` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/rules/ipcidr/spotify.list) | 独立 IP-CIDR 规则集，按需引用 |
 
@@ -38,11 +39,17 @@
 
 `bodian-music.stoverride` 为波点音乐相关覆写，脚本通过仓库内的 `scripts/bdyy.js` 提供；已排除 `play/music/v2/audioUrl` 与 `checkRight` 的匹配，避免正常歌曲地址被替换为提示音。
 
+`spotify-dev.stoverride` 将指定 Spotify `spclient` 请求改写到自托管 Cloudflare Worker。广告接口由 Stash 本地 `reject-200`；配置与账户属性、Home、Search、Scroll 响应由 Worker 在云端改写。当前 Worker 地址仍是 `REPLACE_WITH_WORKER` 占位符，部署前不可直接使用。
+
 ### 脚本
 
 | 文件 | 内容 |
 | --- | --- |
 | `scripts/bdyy.js` | 波点音乐响应脚本，来源于 [WeiGiegie/666](https://github.com/WeiGiegie/666) |
+
+### Cloudflare Worker
+
+`workers/spotify-hono/` 是 Spotify 后端源码，采用 Hono，入口为 `src/index.ts`，共享 App 为 `src/hono.ts`。Worker 只允许白名单中的 Spotify `spclient` 主机和固定接口，不会成为任意网站的开放代理。部署与验证方式见该目录的 `README.md`。
 
 ### 规则集
 
@@ -65,8 +72,15 @@ Stash/
 │       └── spotify.list
 ├── scripts/
 │   └── bdyy.js
+├── workers/
+│   └── spotify-hono/
+│       ├── src/
+│       │   ├── hono.ts
+│       │   └── index.ts
+│       └── README.md
 └── stoverride/
     ├── bodian-music.stoverride
+    ├── spotify-dev.stoverride
     └── stash-config-switcher.stoverride
 ```
 
@@ -82,6 +96,7 @@ Stash/
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-12-22 | 新增 Spotify Dev 覆写与 Hono Cloudflare Worker 后端 |
 | 2026-12-19 | 新增波点音乐覆写 `bodian-music.stoverride` 与脚本 `scripts/bdyy.js` |
 | 2026-12-11 | 补全 README；修正作者署名为 `@009Mini`；验证外部资源链接 |
 
