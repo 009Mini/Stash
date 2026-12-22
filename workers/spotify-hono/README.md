@@ -4,7 +4,8 @@
 它使用 Hono，运行在 Cloudflare Workers 上，并保持“覆写把指定 Spotify 请求改写为 Worker URL，
 Worker 转发到 Spotify 后修改响应”的整体写法。
 
-本目录是 `009Mini/Stash` 仓库中的 Hono Worker 源码；Cloudflare 尚未部署，也没有配置线上域名或密钥。
+本目录是 `009Mini/Stash` 仓库中的 Hono Worker 源码；当前已部署到
+`https://spotify.friends545-eye.workers.dev`。
 
 ## 运行入口
 
@@ -61,20 +62,22 @@ npm run bundle
 
 `npm run bundle` 使用 Wrangler `--dry-run`，只生成打包结果，不会上传或部署。
 
-## 部署后的两步操作
+## 部署
 
-1. 在 Cloudflare 部署 Hono Worker，记录实际 `workers.dev` 主机名。
-2. 把仓库根目录 `stoverride/spotify-dev.stoverride` 中的 `REPLACE_WITH_WORKER` 替换成该主机名。
+当前 Worker 地址：
 
-对应命令如下，当前未执行：
+```text
+https://spotify.friends545-eye.workers.dev
+```
+
+更新代码后可使用以下命令重新部署：
 
 ```powershell
 npx wrangler login
 npx wrangler deploy
 ```
 
-部署完成后，在 Stash 中订阅或本地导入仓库根目录的 `stoverride/spotify-dev.stoverride`。
-该文件中的远程地址必须是部署后的实际 Worker 地址。
+在 Stash 中订阅或本地导入仓库根目录的 `stoverride/Spotify.stoverride`。
 
 ## 配置
 
@@ -89,7 +92,7 @@ npx wrangler deploy
 - `src/index.ts`：只负责导出 Cloudflare Workers 入口。
 - `src/spotify/proto.js`：配置与账户属性 protobuf 改写，含 `streaming=true`。
 - `src/spotify/strip/`：Home、Search、Scroll 广告区块清理。
-- `../../stoverride/spotify-dev.stoverride`：仓库根目录下的 Stash 覆写模板。
+- `../../stoverride/Spotify.stoverride`：仓库根目录下的 Stash 覆写模板。
 - `test/spotify.test.ts`：protobuf、广告清理、Hono 代理和覆写规则的本地测试。
 - `vendor/loon-plugins/`：上游 MIT 源码副本，便于逐项审查改动。
 
@@ -98,7 +101,7 @@ npx wrangler deploy
 - 这是根据公开源码和旧 Worker 抓包行为重建的实现，不是旧 Worker 私有源码。
 - Spotify 更新 protobuf 结构后，未识别的布局会透传；需要根据新抓包更新解析器。
 - 本项目不包含 DualSubs、歌词翻译或 PreferencePanes 配置页面。
-- 当前覆写文件保留占位 `.workers.dev` 主机名，上传前必须替换。
+- 当前覆写文件已经使用本项目的线上 Worker 地址。
 
 第三方代码来源与许可证见 `THIRD_PARTY_NOTICES.md` 和
 `LICENSE.devchristian1337`。

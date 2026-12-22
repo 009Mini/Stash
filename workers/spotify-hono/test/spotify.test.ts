@@ -364,7 +364,7 @@ describe("Hono Worker proxy", () => {
 
 describe("Stash override", () => {
   const override = readFileSync(
-    new URL("../../../stoverride/spotify-dev.stoverride", import.meta.url),
+    new URL("../../../stoverride/Spotify.stoverride", import.meta.url),
     "utf8",
   );
   const rewriteLines = override
@@ -374,7 +374,7 @@ describe("Stash override", () => {
   it("contains the ad reject rule and the Worker rewrite rule", () => {
     expect(rewriteLines).toHaveLength(2);
     expect(rewriteLines[0]).toContain("reject-200");
-    expect(rewriteLines[1]).toContain("REPLACE_WITH_WORKER.workers.dev");
+    expect(rewriteLines[1]).toContain("spotify.friends545-eye.workers.dev");
   });
 
   it("rewrites a representative protobuf route and preserves its query string", () => {
@@ -398,7 +398,7 @@ describe("Stash override", () => {
     const source =
       "https://spclient.wg.spotify.com/nebula/v1/configuration/attributes?timezone=UTC";
     expect(source.replace(pattern, replacement)).toBe(
-      "https://REPLACE_WITH_WORKER.workers.dev/spclient.wg.spotify.com/nebula/v1/configuration/attributes?timezone=UTC",
+      "https://spotify.friends545-eye.workers.dev/spclient.wg.spotify.com/nebula/v1/configuration/attributes?timezone=UTC",
     );
   });
 });

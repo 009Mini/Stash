@@ -1,3 +1,4 @@
+# Cloudflare Worker: https://spotify.friends545-eye.workers.dev
 name: Spotify
 desc: |-
   移除播放广告，恢复歌手列表的正常展示
@@ -16,4 +17,4 @@ http:
     - "*-spclient.spotify.com"
   url-rewrite:
     - ^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:ads?\/|ad-|capping-api\/|gabo-receiver-service\/|net-fortune\/|pendragon\/) - reject-200
-    - ^https:\/\/((?:\w+-spclient|spclient\.wg)\.spotify\.com)(?::443)?\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration|browsita\/v1\/browse|casita\/v1\/(?:feeds|home\/default)|scrollsita\/v1\/scroll\/spotify:track:\w+)(?:$|\?) https://REPLACE_WITH_WORKER.workers.dev/$1/$2? transparent
+    - ^https:\/\/((?:\w+-spclient|spclient\.wg)\.spotify\.com)(?::443)?\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration|browsita\/v1\/browse|casita\/v1\/(?:feeds|home\/default)|scrollsita\/v1\/scroll\/spotify:track:\w+)(?:$|\?) https://spotify.friends545-eye.workers.dev/$1/$2? transparent

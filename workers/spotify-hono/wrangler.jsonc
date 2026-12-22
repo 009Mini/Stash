@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "spotify-hono-workers-backend",
+  "name": "spotify",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-22",
   "observability": {
