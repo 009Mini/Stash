@@ -1,6 +1,6 @@
 'use strict';
 
-const categories = { checkin: '签到', clean: '净化' };
+const categories = { checkin: '签到', clean: '净化', media: '影音', config: '配置' };
 const statuses = { review: '本地草稿，未发布', source: '仅提供原出处', published: '已发布' };
 const rawBase = 'https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/';
 const sourceBase = 'https://github.com/ZenmoFeiShi/Qx/blob/main/';
@@ -48,10 +48,11 @@ function showDetails(resource) {
       : [installLink('安装覆写', files.override)];
     if (links.every(Boolean)) actions.append(...links);
   }
-  actions.append(anchor('查看原出处 ↗', sourceBase + encodeURIComponent(resource.source), 'secondary'));
+  const sourceUrl = resource.sourceUrl || (sourceBase + encodeURIComponent(resource.source));
+  actions.append(anchor('查看原出处 ↗', sourceUrl, 'secondary'));
   const note = resource.status !== 'published'
     ? '当前未提供 Stash 安装链接，仅列出来源信息。'
-    : resource.category === 'checkin' ? '首次启用获取登录状态，成功后可关闭；日常只启用签到。' : '查看覆写详情，按需启用。';
+    : resource.note || (resource.category === 'checkin' ? '首次启用获取登录状态，成功后可关闭；日常只启用签到。' : '查看覆写详情，按需启用。');
   details.replaceChildren(
     element('span', categories[resource.category], 'detail-category'),
     title,
