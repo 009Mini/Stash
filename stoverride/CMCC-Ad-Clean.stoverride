@@ -1,0 +1,33 @@
+name: "🧹 中国移动 App 净化"
+desc: |-
+  去除开屏广告、首页弹窗、悬浮广告、推荐区块与搜索热词。
+  精简底部导航与「我的」页，并清理红点角标、推送和 Toast。
+  广告入口使用 Stash 原生 URL Rewrite，只有响应体净化使用独立远程脚本。
+author: |-
+  TG@ZenMoFiShi
+  009Mini
+homepage: "https://github.com/ZenmoFeiShi/Qx"
+icon: "sparkles"
+category: "净化"
+date: "2026-12-24 00:00:00"
+version: "2026-12-24"
+
+http:
+  mitm:
+    - "client.app.coc.10086.cn"
+    - "res.app.coc.10086.cn"
+  url-rewrite:
+    - '^https://res\.app\.coc\.10086\.cn/zmfs/blank\.png - reject-img'
+    - '^https://res\.app\.coc\.10086\.cn/zmfs/blank\.html - reject-200'
+    - '^https?://client\.app\.coc\.10086\.cn/biz-orange/DN/init/startInit - reject'
+  script:
+    - match: '^https://client\.app\.coc\.10086\.cn/biz-orange/(DN/init/getNavigation|DN/bottomNavigationService/getNavigationInfo|DN/homePage/getTopAreaList|DN/multipleInterfaces/aggregationData|DN/myPageNew/getMyPageNew|DN/mypage/getMyPageWaterFall|SHS/codeTable/getHomeCodeTableList|SHS/codeTable/getPointConfiqUration|DH/toast/august/getToast|DH/message_query/index/getLatestPushMsg|DH/msg/ph/unReadTotal|DN/searchWord/getSearchWordInfo)(\?|$)'
+      name: CMCC.clean.response
+      type: response
+      require-body: true
+      timeout: 15
+
+script-providers:
+  CMCC.clean.response:
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/cmcc-ad-clean.js"
+    interval: 86400

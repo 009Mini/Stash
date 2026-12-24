@@ -1,0 +1,45 @@
+name: "🦊 PingMe: 获取登录状态"
+desc: |-
+  PingMe 获取登录状态（由 Quantumult X 脚本 pingme.js v1.0.1 转换，适配最新 Stash TestFlight 5.x）
+  1. 安装并启用本覆写后，打开 PingMe App 进入「我的」页，等待余额加载完成
+  2. 收到“CK 已获取”通知即抓取成功，可随后关闭本覆写
+  3. 同时会自动保存 getInviteCode 返回的邀请码
+  4. 本覆写只负责抓取登录状态（含 MITM 与 http.script），不包含定时任务；日常签到请使用「PingMe: 每日签到与视频奖励」覆写
+author: |-
+  TG@ZenMoFiShi
+  009Mini
+homepage: "https://github.com/ZenmoFeiShi/Qx"
+icon: "key.fill"
+category: "🦊 PingMe"
+date: "2026-12-24 00:00:00"
+version: "1.0.1"
+
+arguments-version: 1
+arguments:
+  notify:
+    type: switch
+    title: 系统通知
+    description: 抓取成功或失败时发送系统通知（关闭后仅写入脚本日志）
+    default: true
+
+http:
+  mitm:
+    - "api.pingmeapp.net"
+  script:
+    - match: ^https?:\/\/api\.pingmeapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
+      name: PingMe.signin
+      type: request
+      require-body: true
+      timeout: 10
+      argument: '{"notify":${args.notify|json}}'
+    - match: ^https?:\/\/api\.pingmeapp\.com\/app\/getInviteCode
+      name: PingMe.signin
+      type: response
+      require-body: true
+      timeout: 10
+      argument: '{"notify":${args.notify|json}}'
+
+script-providers:
+  PingMe.signin:
+    url: https://raw.githubusercontent.com/009Mini/Stash/main/scripts/pingme.js
+    interval: 86400

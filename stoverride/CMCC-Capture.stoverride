@@ -1,0 +1,62 @@
+name: "🔐 中国移动签到：获取登录状态"
+desc: |-
+  中国移动签到：获取登录状态（由 Quantumult X 脚本 cmcc_sign.js v1.0.1 转换，适配最新 Stash TestFlight）
+  这是独立的临时采集覆写：只保存登录状态，不执行定时任务。
+  打开中国移动 App 或活动页，正常进入签到、登录相关页面。
+  脚本保存所需登录状态后即可关闭本覆写，不必一直开启 MITM。
+  日常签到只启用「中国移动签到 · 每日任务」，它不监听 App 流量。
+author: |-
+  TG@ZenMoFiShi
+  009Mini
+homepage: "https://github.com/ZenmoFeiShi/Qx"
+icon: "key.fill"
+category: "签到"
+date: "2026-12-24 00:00:00"
+version: "1.0.1"
+
+arguments-version: 1
+arguments:
+  notify:
+    type: switch
+    title: 系统通知
+    description: 执行成功或失败时发送系统通知，关闭后仅写入脚本日志
+    default: true
+
+http:
+  mitm:
+    - "wx.10086.cn"
+    - "client.app.coc.10086.cn"
+  script:
+    - match: "^https?://wx\\.10086\\.cn/qwhdhub/api/mark/"
+      type: "request"
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+    - match: "^https?://wx\\.10086\\.cn/qwhdhub/qwhdmark/"
+      type: "response"
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+    - match: "^https?://wx\\.10086\\.cn/qwhdsso/appTokenLogin"
+      type: "request"
+      require-body: true
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+    - match: "^https?://wx\\.10086\\.cn/qwhdsso/appTokenLogin"
+      type: "response"
+      require-body: true
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+    - match: "^https?://client\\.app\\.coc\\.10086\\.cn/biz-orange/LN/.+autoLogin"
+      type: "request"
+      require-body: true
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+    - match: "^https?://client\\.app\\.coc\\.10086\\.cn/biz-orange/LN/.+autoLogin"
+      type: "response"
+      require-body: true
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+
+script-providers:
+  CMCC.signin:
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/cmcc_sign.js"
+    interval: 86400

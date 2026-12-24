@@ -1,0 +1,47 @@
+name: "🔐 拼多多打卡：获取登录状态"
+desc: |-
+  拼多多打卡：获取登录状态（由 Quantumult X 脚本 pdddk.js v1.2.0 转换，适配最新 Stash TestFlight）
+  这是独立的临时采集覆写：只保存登录状态，不执行定时任务。
+  打开拼多多 App，进入签到、打卡或需要读取登录行为的页面。
+  状态保存后关闭本覆写；没有必要在日常使用中持续解密这些域名。
+  日常打卡只启用「拼多多打卡 · 每日任务」。
+author: |-
+  TG@ZenMoFiShi
+  009Mini
+homepage: "https://github.com/ZenmoFeiShi/Qx"
+icon: "key.fill"
+category: "签到"
+date: "2026-12-24 00:00:00"
+version: "1.2.0"
+
+arguments-version: 1
+arguments:
+  notify:
+    type: switch
+    title: 系统通知
+    description: 执行成功或失败时发送系统通知，关闭后仅写入脚本日志
+    default: true
+
+http:
+  mitm:
+    - "m.pinduoduo.net"
+    - "api.pinduoduo.com"
+    - "mobile.yangkeduo.com"
+  script:
+    - match: "^https?://m\\.pinduoduo\\.net/"
+      type: "request"
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+    - match: "^https?://api\\.pinduoduo\\.com/"
+      type: "request"
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+    - match: "^https?://mobile\\.yangkeduo\\.com/"
+      type: "request"
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+
+script-providers:
+  Pdd.signin:
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/pdddk.js"
+    interval: 86400

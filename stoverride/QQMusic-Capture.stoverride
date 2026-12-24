@@ -1,0 +1,38 @@
+name: "🔐 QQ 音乐签到：获取登录状态"
+desc: |-
+  QQ 音乐签到：获取登录状态（由 Quantumult X 脚本 qqmusic.js v2.0.1 转换，适配最新 Stash TestFlight）
+  这是独立的临时采集覆写：只保存登录状态，不执行定时任务。
+  打开 QQ 音乐并进入金币签到页，让客户端发出 GetSignInSummary 请求。
+  登录材料保存后即可关闭本覆写，避免日常解密 QQ 音乐流量。
+  日常签到只启用「QQ 音乐签到 · 每日任务」；部分任务仍需在客户端完成。
+author: |-
+  TG@ZenMoFiShi
+  009Mini
+homepage: "https://github.com/ZenmoFeiShi/Qx"
+icon: "key.fill"
+category: "签到"
+date: "2026-12-24 00:00:00"
+version: "2.0.1"
+
+arguments-version: 1
+arguments:
+  notify:
+    type: switch
+    title: 系统通知
+    description: 执行成功或失败时发送系统通知，关闭后仅写入脚本日志
+    default: true
+
+http:
+  mitm:
+    - "u6.y.qq.com"
+  script:
+    - match: "^https?://u6\\.y\\.qq\\.com/cgi-bin/musics\\.fcg\\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)"
+      type: "request"
+      require-body: true
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+
+script-providers:
+  QQMusic.signin:
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/qqmusic.js"
+    interval: 86400

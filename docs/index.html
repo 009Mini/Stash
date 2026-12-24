@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prokept 是 009Mini 的 Stash 资源库，收录签到、应用净化与覆写资源。">
+  <meta name="theme-color" content="#000">
+  <title>Prokept · 009Mini 的 Stash 资源库</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="globalnav">
+    <div class="globalnav-inner">
+      <a class="global-brand" href="#top" aria-label="Prokept 首页">
+        <span class="global-word">Prokept</span>
+        <span class="global-owner">009Mini</span>
+      </a>
+      <nav class="global-links" aria-label="主导航">
+        <a href="#resources">资源</a>
+        <a href="#resources" data-category-link="checkin">签到</a>
+        <a href="#resources" data-category-link="clean">净化</a>
+        <a href="#guide">指南</a>
+        <a href="https://github.com/009Mini/Stash">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <header class="localnav" id="top">
+    <div class="localnav-inner">
+      <a class="local-brand" href="#top" aria-label="Prokept，009Mini 的 Stash 资源库">
+        <strong>Prokept</strong>
+        <span class="local-rule" aria-hidden="true"></span>
+        <span class="local-owner">009Mini</span>
+        <span class="local-caption">Stash 资源库</span>
+      </a>
+      <nav aria-label="页内导航">
+        <a href="#resources">浏览资源</a>
+        <a href="#guide">使用指南</a>
+        <a class="local-action" href="https://github.com/009Mini/Stash">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="hero-kicker">009Mini · Stash 资源库</p>
+        <h1 id="title">Prokept</h1>
+        <p class="hero-lead">为值得留下的，做到更好。</p>
+        <p class="hero-summary">签到、净化与覆写。经过适配，持续整理。</p>
+        <p class="hero-links">
+          <a class="hero-action" href="#resources">浏览资源</a>
+          <a class="hero-link" href="#guide">了解如何使用 <span aria-hidden="true">›</span></a>
+        </p>
+      </div>
+
+      <div class="collection" role="img" aria-label="Prokept 当前收录八项 Stash 资源">
+        <div class="collection-head" aria-hidden="true">
+          <span>全部资源</span>
+          <span>08 项</span>
+        </div>
+        <div class="collection-grid" aria-hidden="true">
+          <div class="collection-entry"><span class="collection-number">01</span><span class="collection-name">WeTalk</span><span class="collection-type">签到</span></div>
+          <div class="collection-entry"><span class="collection-number">02</span><span class="collection-name">中国移动签到</span><span class="collection-type">签到</span></div>
+          <div class="collection-entry"><span class="collection-number">03</span><span class="collection-name">PingMe</span><span class="collection-type">签到</span></div>
+          <div class="collection-entry"><span class="collection-number">04</span><span class="collection-name">美的服务签到</span><span class="collection-type">签到</span></div>
+          <div class="collection-entry"><span class="collection-number">05</span><span class="collection-name">拼多多打卡</span><span class="collection-type">签到</span></div>
+          <div class="collection-entry"><span class="collection-number">06</span><span class="collection-name">QQ 音乐签到</span><span class="collection-type">签到</span></div>
+          <div class="collection-entry"><span class="collection-number">07</span><span class="collection-name">中国移动 App 净化</span><span class="collection-type">净化</span></div>
+          <div class="collection-entry"><span class="collection-number">08</span><span class="collection-name">滴滴出行净化</span><span class="collection-type">净化</span></div>
+        </div>
+        <div class="collection-foot" aria-hidden="true">
+          <span>当前收录</span>
+          <span>以最新 Stash TestFlight 为准</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="resources" aria-labelledby="catalog-title">
+      <div class="frame">
+        <header class="section-heading">
+          <div>
+            <p class="eyebrow">资源目录</p>
+            <h2 id="catalog-title">找到你要的。</h2>
+          </div>
+          <p class="section-intro">从一个明确的入口开始。按类别浏览，或直接搜索应用与功能。</p>
+        </header>
+
+        <div class="toolbar">
+          <div class="segmented" role="group" aria-label="资源分类">
+            <button type="button" data-category="all" aria-pressed="true">全部</button>
+            <button type="button" data-category="checkin" aria-pressed="false">签到</button>
+            <button type="button" data-category="clean" aria-pressed="false">净化</button>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></svg>
+            <input id="search" type="search" placeholder="搜索应用或功能" aria-label="搜索应用或功能">
+          </label>
+        </div>
+
+        <p class="result-count" id="result-count" aria-live="polite">正在读取目录…</p>
+        <div id="cards" class="cards"></div>
+        <noscript><p class="empty">启用 JavaScript 后可以浏览及搜索资源目录。</p></noscript>
+      </div>
+    </section>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <div class="frame">
+        <header class="guide-heading">
+          <div>
+            <p class="eyebrow">使用指南</p>
+            <h2 id="guide-title">从添加，<br>到放心使用。</h2>
+          </div>
+          <div class="guide-intro">
+            <p>把登录获取与日常运行分开。需要时开启，完成后关闭，只留下真正要用的部分。</p>
+            <p class="guide-meta">适配目标 · 当前 Stash TestFlight</p>
+          </div>
+        </header>
+
+        <div class="guide-grid">
+          <article>
+            <span class="step">01</span>
+            <h3>添加覆写</h3>
+            <p>在 Stash「配置 → 覆写」添加资源地址。确认资源已发布，再安装并启用。</p>
+          </article>
+          <article>
+            <span class="step">02</span>
+            <h3>获取登录状态</h3>
+            <p>签到类资源按需开启获取登录状态的覆写，成功保存后即可关闭，不必一直保持解密。</p>
+          </article>
+          <article>
+            <span class="step">03</span>
+            <h3>只管日常签到</h3>
+            <p>日常只启用签到覆写。可调的功能选项，在覆写详情的「参数」里修改。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="frame">
+      <div class="footer-top">
+        <div>
+          <span class="footer-brand">Prokept</span>
+          <span class="footer-owner">009Mini 的 Stash 资源库</span>
+        </div>
+        <nav aria-label="页脚导航">
+          <a href="#resources">资源</a>
+          <a href="#guide">指南</a>
+          <a href="https://github.com/009Mini/Stash">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+      <p class="footer-legal">资源仅供学习与交流，请遵守对应服务的条款。</p>
+    </div>
+  </footer>
+
+  <dialog id="details" aria-labelledby="details-title">
+    <button type="button" class="close" aria-label="关闭资源详情">×</button>
+    <div id="details-content"></div>
+  </dialog>
+</body>
+</html>

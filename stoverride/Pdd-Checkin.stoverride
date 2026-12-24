@@ -1,0 +1,46 @@
+name: "✅ 拼多多打卡：每日任务"
+desc: |-
+  拼多多打卡：每日任务（由 Quantumult X 脚本 pdddk.js v1.2.0 转换，适配最新 Stash TestFlight）
+  本覆写只创建定时脚本，不声明 MITM，也不监听任何 App 请求。
+  首次使用前，请先安装并启用对应的「获取登录状态」覆写。
+  仅保留原作者业务算法并补充 Stash 接口与可视化参数。
+author: |-
+  TG@ZenMoFiShi
+  009Mini
+homepage: "https://github.com/ZenmoFeiShi/Qx"
+icon: "checkmark.seal.fill"
+category: "签到"
+date: "2026-12-24 00:00:00"
+version: "1.2.0"
+
+arguments-version: 1
+arguments:
+  proxy_policy:
+    type: input
+    title: 指定出口策略
+    description: 可选。填写 Stash 策略组或节点名称；留空跟随规则
+  notify:
+    type: switch
+    title: 系统通知
+    description: 关闭后不发送系统通知，结果仅写入脚本日志
+    default: true
+  run_timeout:
+    type: input
+    value-type: integer
+    title: 定时任务超时（秒）
+    description: 需要大于脚本内多账号请求与等待的总耗时
+    default: 600
+    minimum: 30
+    maximum: 3600
+
+cron:
+  script:
+    - name: Pdd.signin
+      cron: '18 8 * * *'
+      timeout: '${args.run_timeout}'
+      argument: '{"notify":${args.notify|json},"proxyPolicy":${args.proxy_policy|json}}'
+
+script-providers:
+  Pdd.signin:
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/pdddk.js"
+    interval: 86400

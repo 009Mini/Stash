@@ -1,0 +1,67 @@
+name: "🦊 WeTalk: 每日签到与视频奖励"
+desc: |-
+  WeTalk 每日签到与视频奖励（由 Quantumult X 脚本 wetalk.js v1.0.1 转换，适配最新 Stash TestFlight 5.x）
+  1. 仅定时签到与领取视频奖励：不监听 App 流量，不声明 MITM
+  2. 每天 08:55 执行；首次使用请先安装并启用「WeTalk: 获取登录状态」抓取一次 CK
+  3. 覆写参数可视化调整：视频次数、间隔、出口策略、邀请码、通知与超时
+  4. 登录状态保存在 Stash 本机，关闭抓取覆写后仍可用于签到
+author: |-
+  TG@ZenMoFiShi
+  009Mini
+homepage: "https://github.com/ZenmoFeiShi/Qx"
+icon: "checkmark.seal.fill"
+category: "🦊 WeTalk"
+date: "2026-12-24 00:00:00"
+version: "1.0.1"
+
+arguments-version: 1
+arguments:
+  video_count:
+    type: input
+    value-type: integer
+    title: 视频奖励次数
+    description: 每个账号每次任务尝试领取的视频奖励次数（原脚本为 5 次）
+    default: 5
+    minimum: 0
+    maximum: 20
+  video_gap:
+    type: input
+    value-type: integer
+    title: 视频领取间隔（秒）
+    description: 相邻两次视频奖励请求的等待秒数（原脚本为 30 秒）
+    default: 30
+    minimum: 5
+    maximum: 300
+  proxy_policy:
+    type: input
+    title: 指定出口策略
+    description: 可选。填写 Stash 策略组或节点名称；留空跟随规则。retcode 100008 时该账号自动改用 DIRECT 重试并记住
+  invite_code:
+    type: input
+    title: 邀请码（可选）
+    description: 留空则使用从 getInviteCode 响应自动捕获的邀请码；填写后优先使用此处填写的值
+  notify:
+    type: switch
+    title: 系统通知
+    description: 关闭后不发送系统通知，结果仅写入脚本日志
+    default: true
+  run_timeout:
+    type: input
+    value-type: integer
+    title: 定时任务超时（秒）
+    description: 需大于全部账号耗时，约 账号数 ×（视频次数 - 1）× 视频间隔 + 其他请求耗时；账号较多或间隔较大时请调大
+    default: 600
+    minimum: 30
+    maximum: 3600
+
+cron:
+  script:
+    - name: WeTalk.signin
+      cron: '55 8 * * *'
+      timeout: '${args.run_timeout}'
+      argument: '{"videoCount":${args.video_count|json},"videoGap":${args.video_gap|json},"notify":${args.notify|json},"proxyPolicy":${args.proxy_policy|json},"inviteCode":${args.invite_code|json}}'
+
+script-providers:
+  WeTalk.signin:
+    url: https://raw.githubusercontent.com/009Mini/Stash/main/scripts/wetalk.js
+    interval: 86400

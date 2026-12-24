@@ -1,0 +1,12 @@
+{
+  "resources": [
+    {"id":"wetalk","name":"WeTalk","category":"checkin","description":"每日签到与视频奖励。","version":"1.0.1","author":"TG@ZenMoFiShi","source":"wetalk.js","status":"published","schedule":"每天 08:55","files":{"capture":"WeTalk-Capture.stoverride","checkin":"WeTalk-Checkin.stoverride"}},
+    {"id":"cmcc-sign","name":"中国移动签到","category":"checkin","description":"中国移动活动签到。","version":"1.0.1","author":"TG@ZenMoFiShi","source":"cmcc_sign.js","status":"published","schedule":"每天 08:05","files":{"capture":"CMCC-Capture.stoverride","checkin":"CMCC-Checkin.stoverride"}},
+    {"id":"pingme","name":"PingMe","category":"checkin","description":"每日签到与视频奖励。","version":"1.0.1","author":"TG@ZenMoFiShi","source":"pingme.js","status":"published","schedule":"每天 08:25","files":{"capture":"PingMe-Capture.stoverride","checkin":"PingMe-Checkin.stoverride"}},
+    {"id":"midea","name":"美的服务签到","category":"checkin","description":"美的服务小程序签到。","version":"1.0.2","author":"TG@ZenMoFiShi","source":"midea.js","status":"published","schedule":"每天 09:10","files":{"capture":"Midea-Capture.stoverride","checkin":"Midea-Checkin.stoverride"}},
+    {"id":"pdddk","name":"拼多多打卡","category":"checkin","description":"拼多多活动打卡。","version":"1.2.0","author":"TG@ZenMoFiShi","source":"pdddk.js","status":"published","schedule":"每天 08:18","files":{"capture":"Pdd-Capture.stoverride","checkin":"Pdd-Checkin.stoverride"}},
+    {"id":"qqmusic","name":"QQ 音乐签到","category":"checkin","description":"QQ 音乐签到与可领取的金币奖励。","version":"2.0.1","author":"TG@ZenMoFiShi","source":"qqmusic.js","status":"published","schedule":"每 5 分钟检查一次","files":{"capture":"QQMusic-Capture.stoverride","checkin":"QQMusic-Checkin.stoverride"}},
+    {"id":"cmcc-ad-clean","name":"中国移动 App 净化","category":"clean","description":"精简首页、推送提示、搜索热词和底部导航。","version":"2026-12-19","author":"TG@ZenMoFiShi","source":"cmcc-ad-clean.snippet","status":"published","files":{"override":"CMCC-Ad-Clean.stoverride"}},
+    {"id":"didi","name":"滴滴出行净化","category":"clean","description":"精简首页和个人中心的部分推荐模块。","version":"2026-12-17","author":"怎么肥事","source":"Didichuxing.snippet","status":"published","files":{"override":"Didi-Clean.stoverride"}}
+  ]
+}

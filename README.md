@@ -17,12 +17,32 @@
 | 项目 | 文件 | 链接 | 说明 |
 | --- | --- | --- | --- |
 | 覆写配置 | `stoverride/stash-config-switcher.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/stash-config-switcher.stoverride) | Stash → 配置 → 覆写，从 URL 添加 |
+| WeTalk 获取登录状态 | `stoverride/WeTalk-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/WeTalk-Capture.stoverride) | 登录后抓取一次访问凭据，成功即可关闭 MITM 与抓取覆写 |
+| WeTalk 签到与视频奖励 | `stoverride/WeTalk-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/WeTalk-Checkin.stoverride) | 每天 08:55 定时运行，不声明 MITM；参数可在覆写详情中调整 |
+| PingMe 获取登录状态 | `stoverride/PingMe-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/PingMe-Capture.stoverride) | 临时抓取登录状态与邀请码，完成后关闭 |
+| PingMe 签到与视频奖励 | `stoverride/PingMe-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/PingMe-Checkin.stoverride) | 每天 08:25 定时运行，参数可调整 |
+| 中国移动获取登录状态 | `stoverride/CMCC-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/CMCC-Capture.stoverride) | 临时保存中国移动 App 与活动页登录状态 |
+| 中国移动签到 | `stoverride/CMCC-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/CMCC-Checkin.stoverride) | 每天 08:05 定时运行，不声明 MITM |
+| 美的服务获取登录状态 | `stoverride/Midea-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Midea-Capture.stoverride) | 从小程序响应与请求中保存登录状态 |
+| 美的服务签到 | `stoverride/Midea-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Midea-Checkin.stoverride) | 每天 09:10 定时运行，不声明 MITM |
+| 拼多多获取登录状态 | `stoverride/Pdd-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Pdd-Capture.stoverride) | 保存网页与 App 请求中的 Cookie、token 和风控字段 |
+| 拼多多打卡 | `stoverride/Pdd-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Pdd-Checkin.stoverride) | 每天 08:18 定时运行，不声明 MITM |
+| QQ 音乐获取登录状态 | `stoverride/QQMusic-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/QQMusic-Capture.stoverride) | 进入金币签到页时保存登录材料 |
+| QQ 音乐签到 | `stoverride/QQMusic-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/QQMusic-Checkin.stoverride) | 每 5 分钟运行一次，只领取已可领取的奖励 |
+| 中国移动 App 净化 | `stoverride/CMCC-Ad-Clean.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/CMCC-Ad-Clean.stoverride) | 原生 URL Rewrite 配合独立响应脚本，精简首页、导航与提示 |
+| 滴滴出行净化 | `stoverride/Didi-Clean.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Didi-Clean.stoverride) | 完全使用 Stash 原生规则、URL Rewrite 与 response-jq，无脚本 |
 | 波点音乐 | `stoverride/bodian-music.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/bodian-music.stoverride) | 波点音乐会员调试、去广告、下载等 |
 | Spotify | `stoverride/Spotify.stoverride` | Worker 分发 | Spotify 去广告与 Premium 响应改写；实际覆写由部署者管理的 Worker 提供 |
 | 云闪付去广告 | `rules/domain/unionpay-ads.list` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/rules/domain/unionpay-ads.list) | 独立规则集，按需引用 |
 | Spotify IP | `rules/ipcidr/spotify.list` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/rules/ipcidr/spotify.list) | 独立 IP-CIDR 规则集，按需引用 |
 
 > 这个仓库没有完整的 Stash 主配置，只有覆写和规则集。使用前请先准备可用的订阅或主配置。
+
+## 资源库网页
+
+`docs/` 是 **Prokept** 的静态资源网站，可部署到 GitHub Pages。首页、搜索、分类和资源详情只依赖本目录，不需要构建工具。可在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1 --directory docs`，然后打开 `http://127.0.0.1:8000/` 预览。
+
+目录以 `docs/resources.json` 为准。`source` 和 `review` 条目仅链接原出处，不展示安装按钮。发布资源前应核对再分发许可、在 Stash TestFlight 上验证，以及确认 `stoverride/` 下的覆写和 `scripts/` 下的独立脚本均可通过 raw URL 读取，然后再把条目标记为 `published`。签到条目的 `files` 分别登记 `capture` 和 `checkin`，净化类登记 `override`；脚本不内联，文件名不加 `.stash`。适配文件保留原作者并加上 `009Mini`，署名只列名字。
 
 ## 内容
 
@@ -45,6 +65,13 @@
 
 | 文件 | 内容 |
 | --- | --- |
+| `scripts/wetalk.js` | WeTalk 登录状态采集、签到、邀请码与视频奖励脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
+| `scripts/pingme.js` | PingMe 登录状态采集、签到、邀请码与视频奖励脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
+| `scripts/cmcc_sign.js` | 中国移动登录状态采集、签到与自动刷新脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
+| `scripts/midea.js` | 美的服务登录状态采集、刷新与签到脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
+| `scripts/pdddk.js` | 拼多多登录状态采集、打卡与任务脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
+| `scripts/qqmusic.js` | QQ 音乐登录状态采集、金币签到与领奖脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
+| `scripts/cmcc-ad-clean.js` | 中国移动 App 响应体净化脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
 | `scripts/bdyy.js` | 波点音乐响应脚本，来源于 [WeiGiegie/666](https://github.com/WeiGiegie/666) |
 
 ### Cloudflare Worker
@@ -65,13 +92,25 @@
 ```text
 Stash/
 ├── README.md
+├── docs/
+│   ├── index.html
+│   ├── resources.json
+│   ├── site.css
+│   └── site.js
 ├── rules/
 │   ├── domain/
 │   │   └── unionpay-ads.list
 │   └── ipcidr/
 │       └── spotify.list
 ├── scripts/
-│   └── bdyy.js
+│   ├── bdyy.js
+│   ├── cmcc-ad-clean.js
+│   ├── cmcc_sign.js
+│   ├── midea.js
+│   ├── pdddk.js
+│   ├── pingme.js
+│   ├── qqmusic.js
+│   └── wetalk.js
 ├── workers/
 │   └── spotify-hono/
 │       ├── src/
@@ -79,6 +118,20 @@ Stash/
 │       │   └── index.ts
 │       └── README.md
 └── stoverride/
+    ├── CMCC-Ad-Clean.stoverride
+    ├── CMCC-Capture.stoverride
+    ├── CMCC-Checkin.stoverride
+    ├── Didi-Clean.stoverride
+    ├── Midea-Capture.stoverride
+    ├── Midea-Checkin.stoverride
+    ├── Pdd-Capture.stoverride
+    ├── Pdd-Checkin.stoverride
+    ├── PingMe-Capture.stoverride
+    ├── PingMe-Checkin.stoverride
+    ├── QQMusic-Capture.stoverride
+    ├── QQMusic-Checkin.stoverride
+    ├── WeTalk-Capture.stoverride
+    ├── WeTalk-Checkin.stoverride
     ├── bodian-music.stoverride
     ├── Spotify.stoverride
     └── stash-config-switcher.stoverride
@@ -87,15 +140,16 @@ Stash/
 ## 使用说明
 
 1. 先备份当前 Stash 配置，尤其是自定义的代理组和规则。
-2. 将普通覆写的 raw 链接或 Spotify 的 Worker 分发地址添加到 Stash「配置 → 覆写」。
-3. 检查覆写后的 `proxy-groups`、`rule-providers`、`dns` 和 `rules` 是否符合你的订阅节点命名。
-4. 如果只想使用规则集，不要导入整个覆写，单独添加对应的规则文件即可。
-5. 使用 Tailscale 时，覆写已包含 `tailscaled.exe`、`100.64.0.0/10` 和相关域名的直连规则。
+2. 签到资源先安装并临时启用对应的「获取登录状态」覆写，正常进入 App 完成保存后即可关闭或移除；不要长期开启这些 MITM。
+3. 日常只安装并启用对应的「每日任务」覆写。它只包含 cron，不监听 App 流量；视频次数、通知、出口策略与超时可在覆写参数中修改。
+4. 净化资源可直接安装；滴滴使用 Stash 原生规则、URL Rewrite 与 response-jq，不含 JavaScript。
+5. 将普通覆写或 Spotify 的 Worker 分发地址添加到 Stash「配置 → 覆写」，并检查合并后的代理组、规则与 DNS 是否符合当前配置。
 
 ## 更新记录
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-12-24 | 新增 Prokept 资源网站；六项签到拆分为采集与每日任务覆写，另加两项净化 |
 | 2026-12-22 | 新增 Spotify 覆写与 Hono Cloudflare Worker 后端；公开文档改为仅说明 Worker 分发方式 |
 | 2026-12-19 | 新增波点音乐覆写 `bodian-music.stoverride` 与脚本 `scripts/bdyy.js` |
 | 2026-12-11 | 补全 README；修正作者署名为 `@009Mini`；验证外部资源链接 |

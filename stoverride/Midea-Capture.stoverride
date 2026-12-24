@@ -1,0 +1,47 @@
+name: "🔐 美的服务签到：获取登录状态"
+desc: |-
+  美的服务签到：获取登录状态（由 Quantumult X 脚本 midea.js v1.0.2 转换，适配最新 Stash TestFlight）
+  这是独立的临时采集覆写：只保存登录状态，不执行定时任务。
+  打开美的服务小程序或登录页，正常完成登录并进入活动页。
+  获取到登录状态后关闭本覆写，日常签到不需要持续开启 MITM。
+  日常签到只启用「美的服务签到 · 每日任务」。
+author: |-
+  TG@ZenMoFiShi
+  009Mini
+homepage: "https://github.com/ZenmoFeiShi/Qx"
+icon: "key.fill"
+category: "签到"
+date: "2026-12-24 00:00:00"
+version: "1.0.2"
+
+arguments-version: 1
+arguments:
+  notify:
+    type: switch
+    title: 系统通知
+    description: 执行成功或失败时发送系统通知，关闭后仅写入脚本日志
+    default: true
+
+http:
+  mitm:
+    - "mcsp.midea.com"
+    - "mcsp-api.midea.com"
+  script:
+    - match: "^https?://mcsp\\.midea\\.com/api/cms_bff/mcsp-uc-mvip-bff/app/login/wx/mini/getLoginInfo\\.do"
+      type: "response"
+      require-body: true
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+    - match: "^https?://mcsp\\.midea\\.com/api/"
+      type: "request"
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+    - match: "^https?://mcsp-api\\.midea\\.com/api/"
+      type: "request"
+      timeout: 15
+      argument: "{\"notify\":${args.notify|json}}"
+
+script-providers:
+  Midea.signin:
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/midea.js"
+    interval: 86400
