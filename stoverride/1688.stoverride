@@ -14,14 +14,6 @@ category: "购物净化"
 date: "2026-12-26 00:00:00"
 version: "2026-12-26"
 
-arguments-version: 1
-arguments:
-  hide_home_channels:
-    type: switch
-    title: 精简首页推荐频道
-    description: 关闭后恢复首页频道栏；其余广告、卡片、搜索、我的页和找工厂等清理照常执行
-    default: true
-
 rules:
   - AND,((DOMAIN,acs.m.taobao.com),(DST-PORT,443),(NOT,((PROTOCOL,TLS)))),REJECT
   - AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
@@ -62,9 +54,7 @@ http:
       name: "1688.response"
       type: response
       require-body: true
-      binary-mode: false
       timeout: 15
-      argument: '{"home_hide_zgc":true,"home_hide_gyp":true,"tab_hide_maozi":${args.hide_home_channels|json},"tab_hide_shoushi":${args.hide_home_channels|json},"tab_hide_gongzai":${args.hide_home_channels|json},"tab_hide_chufang":${args.hide_home_channels|json},"tab_hide_jujia":${args.hide_home_channels|json},"tab_hide_jiajufu":${args.hide_home_channels|json},"tab_hide_gaodian":${args.hide_home_channels|json},"tab_hide_shipin":${args.hide_home_channels|json},"tab_hide_zhuomian":${args.hide_home_channels|json},"tab_hide_qingjie":${args.hide_home_channels|json},"tab_hide_zhipin":${args.hide_home_channels|json},"tab_hide_nvxie":${args.hide_home_channels|json},"tab_hide_fashi":${args.hide_home_channels|json},"tab_hide_shouna":${args.hide_home_channels|json},"tab_hide_baodai":${args.hide_home_channels|json},"tab_hide_other":${args.hide_home_channels|json},"home_hide_newuser_card":true,"home_hide_doorway":true,"home_hide_maybe_like":true,"search_hide_hotword":true,"search_hide_discovery":true,"search_hide_hotrank":true,"mine_hide_newuser_card":true,"zgc_hide_modules":true,"gyp_hide_modules":true}'
 
 script-providers:
   "1688.response":
