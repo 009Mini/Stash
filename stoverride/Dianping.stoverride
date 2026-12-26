@@ -1,0 +1,99 @@
+name: "大众点评去广告"
+desc: |-
+  移除开屏广告、首页信息流广告与营销卡片，精简首页顶栏频道、侧边浮窗和我的页，
+  支持隐藏首页信息流瀑布与搜索填充词，清理金刚区冗余服务入口。
+  规则、URL Rewrite 与 Header Rewrite 使用 Stash 原生能力；复杂响应净化由仓库内脚本处理，不含内联 JavaScript。
+author: |-
+  杏九
+  SummerSun
+  009Mini
+homepage: "https://github.com/xingjiu29/Dianping"
+icon: "fork.knife"
+category: "本地生活净化"
+date: "2026-12-26 00:00:00"
+version: "2026-12-26"
+
+arguments-version: 1
+arguments:
+  home_hide_feed:
+    type: switch
+    title: 隐藏首页信息流瀑布
+    description: 默认保留首页瀑布流并自动过滤广告卡；开启后隐藏整个首页信息流
+    default: false
+
+rules:
+  - DOMAIN,shark-dp.meituan.com,REJECT
+  - DOMAIN,shark.dianping.com,REJECT
+  - DOMAIN,shark-default.meituan.com,REJECT
+  - AND,((DOMAIN-SUFFIX,dianping.com),(DOMAIN-KEYWORD,mquic-)),REJECT
+  - AND,((DOMAIN-SUFFIX,dianping.com),(PROTOCOL,QUIC)),REJECT
+  - AND,((DOMAIN,mapi.dianping.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+  - DOMAIN,httpdns.meituan.com,REJECT
+  - DOMAIN,httpdnsvip.meituan.com,REJECT
+  - DOMAIN,httpdnsmultiapi.meituan.com,REJECT
+  - DOMAIN,httpdnsmultiapivip.meituan.com,REJECT
+  - DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT
+  - DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT
+  - IP-CIDR,202.90.108.68/32,REJECT,no-resolve
+  - IP-CIDR,202.90.110.48/32,REJECT,no-resolve
+  - IP-CIDR,103.63.160.63/32,REJECT,no-resolve
+  - IP-CIDR,101.50.8.36/32,REJECT,no-resolve
+  - IP-CIDR,103.63.160.27/32,REJECT,no-resolve
+  - IP-CIDR,101.50.8.64/32,REJECT,no-resolve
+  - IP-CIDR,103.63.160.64/32,REJECT,no-resolve
+  - IP-CIDR,103.37.152.92/32,REJECT,no-resolve
+  - IP-CIDR,103.37.152.97/32,REJECT,no-resolve
+  - IP-CIDR,103.37.152.224/32,REJECT,no-resolve
+  - IP-CIDR,103.37.155.60/32,REJECT,no-resolve
+  - IP-CIDR,101.236.69.43/32,REJECT,no-resolve
+  - IP-CIDR6,2405:1480:3000:303d::303d/128,REJECT,no-resolve
+  - IP-CIDR6,2405:1480:3000:3044::3044/128,REJECT,no-resolve
+  - IP-CIDR6,2405:1480:3000:300f::300f/128,REJECT,no-resolve
+  - IP-CIDR6,2405:1480:3000:400c::400c/128,REJECT,no-resolve
+  - IP-CIDR6,2405:1480:3000:303f::303f/128,REJECT,no-resolve
+  - IP-CIDR6,2405:1480:2000:3::5/128,REJECT,no-resolve
+
+http:
+  mitm:
+    - "mapi.dianping.com"
+    - "httpdns.meituan.com"
+    - "httpdnsvip.meituan.com"
+    - "httpdnsmultiapi.meituan.com"
+    - "httpdnsmultiapivip.meituan.com"
+  url-rewrite:
+    - '^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ - reject'
+    - '^http:\/\/103\.37\.155\.60\/fetch - reject'
+    - '^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin - reject'
+    - '^https?:\/\/mapi\.dianping\.com\/mapi\/useroperation\/activity\/visualpage\/ - reject'
+  header-rewrite:
+    - '^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin request-replace pragma-compress gzip'
+    - '^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin request-del zstd-v'
+  script:
+    - match: '^https?:\/\/mapi\.dianping\.com\/mapi\/(?:dphomepage\/(?:homeframe|operationcomponents)|mytabfeedpromote(?:v2)?|getmytabelements(?:v2|v3)?|noble\/mytablifeartistcard|friendship\/mynobleuser|user|searchindexprompt|hotsuggest|searchdirectsuggest|guesslike\/(?:index|oversea)feeds)\.bin'
+      name: "Dianping.response"
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: -1
+      timeout: 15
+      argument: '{"home_hide_feed":${args.home_hide_feed|json},"hide_tab_city":false,"hide_tab_hottopic":true,"hide_tab_nearby":true,"hide_tab_follow":true,"hide_tab_pocket":true,"hide_tab_waimai":true,"hide_tab_weekend":true,"hide_tab_travel":true,"hide_sidebar_float":true,"my_hide_wallet_row":true,"hide_note_center":true,"hide_checkin_review_cards":true}'
+    - match: '^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin'
+      name: "Dianping.response"
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: -1
+      timeout: 15
+      argument: '{"hide_king_meishi":false,"hide_king_xiuxian":false,"hide_king_jiudian":true,"hide_king_jingdian":true,"hide_king_waimai":true,"hide_king_yiliao":true,"hide_king_tejia":true,"hide_king_shangchang":true,"hide_king_yangche":true,"hide_king_dianying":false,"hide_king_shenghuo":true,"hide_king_shangou":true,"hide_king_xiaoxiang":true,"hide_king_kanbing":true,"hide_king_lifa":true,"hide_king_anmo":true,"hide_king_xiyu":true,"hide_king_ktv":true,"hide_king_yimei":true,"hide_king_jiuba":true,"hide_king_jianshen":true,"hide_king_qinzi":true,"hide_king_spa":true,"hide_king_zizhi":true,"hide_king_all":false,"hide_king_yuangongcan":true,"hide_king_yuangongchalv":true,"hide_king_chongwu":true,"hide_king_liren":true}'
+    - match: '^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam'
+      name: "Dianping.response"
+      type: response
+      require-body: true
+      binary-mode: false
+      max-size: -1
+      timeout: 10
+
+script-providers:
+  "Dianping.response":
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/dianping.js"
+    interval: 86400

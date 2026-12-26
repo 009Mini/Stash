@@ -1,0 +1,36 @@
+name: "得物去广告"
+desc: |-
+  移除「我的」页创作中心、钱包、卖家入口、省钱神券与工具箱，
+  精简「探索」「得物」「购买」页面，清理搜索联想、猜你想搜、热搜榜，
+  以及评价页晒单入口、订单页热销和回购提示、为你推荐等内容。
+  广告入口使用 Stash 原生 URL Rewrite；响应净化由仓库内脚本处理，不含内联 JavaScript。
+author: |-
+  杏九
+  009Mini
+homepage: "https://github.com/xingjiu29/Poizon"
+icon: "shippingbox.fill"
+category: "购物净化"
+date: "2026-12-26 00:00:00"
+version: "2026-12-26"
+
+http:
+  mitm:
+    - "app.dewu.com"
+  url-rewrite:
+    - '^https?:\/\/app\.dewu\.com\/api\/v1\/app\/advertisement\/ - reject-dict'
+    - '^https?:\/\/app\.dewu\.com\/hacking-newbie\/v1\/common\/home\/new-activate\/adv\/layer - reject-dict'
+    - '^https?:\/\/app\.dewu\.com\/api\/v1\/app\/userConfig-biz\/popUpWindowApi\/queryPopUpWindows - reject-dict'
+    - '^https?:\/\/app\.dewu\.com\/hacking-growth-app\/v1\/common\/pop\/all-config - reject-dict'
+    - '^https?:\/\/app\.dewu\.com\/hacking-activity\/v1\/landing-page\/adv-bar - reject-dict'
+    - '^https?:\/\/app\.dewu\.com\/sns-act\/v1\/h5\/slidebar\/home - reject-dict'
+  script:
+    - match: '^https?:\/\/app\.dewu\.com\/(identify-discovery\/v1\/discovery\/index|api\/v1\/app\/index\/ice\/purchase-tab\/list|sns-rec\/v1\/(search\/word-skip\/new-list|search\/content-tabs|search\/hotword-list|du-tab)|api\/v1\/app\/biz-aggregate\/(me\/user-index|order\/buyerOrderList\/agg)|api\/v1\/app\/search\/lexicon\/(v3\/background_words|v1\/)|sns-dp\/v1\/order\/info-agg)'
+      name: "Poizon.response"
+      type: response
+      require-body: true
+      timeout: 30
+
+script-providers:
+  "Poizon.response":
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/poizon.js"
+    interval: 86400

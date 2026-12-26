@@ -1,0 +1,73 @@
+name: "阿里巴巴去广告"
+desc: |-
+  移除开屏广告、弹窗广告、首页与搜索 P4P 推广广告、大促横幅广告、埋点上报，
+  以及消息、采购车、商详看了又看、订单、我的页底部推荐瀑布流。
+  支持精简首页顶栏与推荐频道、新人专享卡片、信息流「你可能喜欢的」、搜索热词、
+  发现与热搜榜、我的页限时福利，以及找工厂/工业品页面模块。
+  规则与 Header Rewrite 使用 Stash 原生能力；复杂响应改写由仓库内脚本处理，不含内联 JavaScript。
+author: |-
+  杏九
+  009Mini
+homepage: "https://github.com/xingjiu29/1688"
+icon: "cart.fill"
+category: "购物净化"
+date: "2026-12-26 00:00:00"
+version: "2026-12-26"
+
+arguments-version: 1
+arguments:
+  hide_home_channels:
+    type: switch
+    title: 精简首页推荐频道
+    description: 关闭后恢复首页频道栏；其余广告、卡片、搜索、我的页和找工厂等清理照常执行
+    default: true
+
+rules:
+  - AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+  - AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+  - AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+  - AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT
+  - AND,((PROTOCOL,QUIC),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve),(IP-CIDR,47.246.0.0/16,no-resolve)))),REJECT
+  - AND,((DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve),(IP-CIDR,47.246.0.0/16,no-resolve)))),REJECT
+  - DOMAIN,dj.1688.com,REJECT
+  - DOMAIN,gm.mmstat.com,REJECT
+  - DOMAIN,s-gm.mmstat.com,REJECT
+  - DOMAIN,log.mmstat.com,REJECT
+  - DOMAIN,ali-ctf-req.cn-hangzhou.log.aliyuncs.com,REJECT
+  - DOMAIN,wireless-app-log.cn-hangzhou.log.aliyuncs.com,REJECT
+  - DOMAIN,cbu-search-app.cn-shanghai.log.aliyuncs.com,REJECT
+  - DOMAIN,cbu-offer.cn-shanghai.log.aliyuncs.com,REJECT
+  - DOMAIN,1688-onerror.cn-shanghai.log.aliyuncs.com,REJECT
+  - DOMAIN-SUFFIX,tanx.com,REJECT
+  - DOMAIN,adashx.m.taobao.com,REJECT
+  - DOMAIN,h-adashx.ut.taobao.com,REJECT
+  - DOMAIN,adashbc.ut.taobao.com,REJECT
+  - DOMAIN,adashxgc.ut.taobao.com,REJECT
+
+http:
+  mitm:
+    - "*.gds.alibabadns.com"
+    - "acs.m.taobao.com"
+    - "amdc.m.taobao.com"
+  url-rewrite:
+    - '^https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21622010 - reject'
+    - '^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cbu\.(?:global\.ads\.skan\.query|user\.movingline\.gateway)\/ - reject-dict'
+  header-rewrite:
+    - '^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) request-replace Accept-Encoding gzip'
+    - '^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) request-del Available-Dictionary'
+    - '^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) request-del x-zstd'
+    - '^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) request-del X-Zstd'
+  script:
+    - match: '^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.upp\.service\.gateway\/2\.0|alibaba\.cbu\.(?:rehoboam\.(?:getprotocol|taskinstance\.makedecision)|app\.(?:homepage\.(?:protocol|startup)|page\.protocol\.ssrgateway\/(?:1|2)\.0|workbench\.tpp))|alibaba\.(?:cybert\.getlayoutprotocols|wcs\.getpurecomponentdata)|1688\.(?:wirelesscenter\.recommend\.getpokerirecomcard|buyerservice\.promotion\.qomolangma\.card\.build|industry\.app\.homepage\.v5\.topcontrol)|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0)\/'
+      name: "1688.response"
+      type: response
+      require-body: true
+      binary-mode: false
+      max-size: -1
+      timeout: 15
+      argument: '{"home_hide_zgc":true,"home_hide_gyp":true,"tab_hide_maozi":${args.hide_home_channels|json},"tab_hide_shoushi":${args.hide_home_channels|json},"tab_hide_gongzai":${args.hide_home_channels|json},"tab_hide_chufang":${args.hide_home_channels|json},"tab_hide_jujia":${args.hide_home_channels|json},"tab_hide_jiajufu":${args.hide_home_channels|json},"tab_hide_gaodian":${args.hide_home_channels|json},"tab_hide_shipin":${args.hide_home_channels|json},"tab_hide_zhuomian":${args.hide_home_channels|json},"tab_hide_qingjie":${args.hide_home_channels|json},"tab_hide_zhipin":${args.hide_home_channels|json},"tab_hide_nvxie":${args.hide_home_channels|json},"tab_hide_fashi":${args.hide_home_channels|json},"tab_hide_shouna":${args.hide_home_channels|json},"tab_hide_baodai":${args.hide_home_channels|json},"tab_hide_other":${args.hide_home_channels|json},"home_hide_newuser_card":true,"home_hide_doorway":true,"home_hide_maybe_like":true,"search_hide_hotword":true,"search_hide_discovery":true,"search_hide_hotrank":true,"mine_hide_newuser_card":true,"zgc_hide_modules":true,"gyp_hide_modules":true}'
+
+script-providers:
+  "1688.response":
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/1688.js"
+    interval: 86400

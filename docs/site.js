@@ -109,7 +109,7 @@ dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
 
-fetch('resources.json?v=20261224-2').then(response => {
+fetch('resources.json?v=20261226-1').then(response => {
   if (!response.ok) throw new Error(String(response.status));
   return response.json();
 }).then(catalog => {

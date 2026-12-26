@@ -1,0 +1,74 @@
+name: "知乎去广告"
+desc: |-
+  移除开屏广告、首页 Banner、信息流广告、搜索推荐、回答页营销组件、
+  评论区和我的页推广模块，并清理部分实验配置与云端推广开关。
+  规则使用 Stash 原生能力；复杂请求与响应改写由仓库内脚本处理，不含内联 JavaScript。
+  细分的 60 项开关继续在知乎 App 内的「首页 / 我的页 → 侧边栏 → Zhihu」面板调整。
+author: |-
+  杏九
+  009Mini
+homepage: "https://github.com/xingjiu29/Zhihu"
+icon: "text.bubble.fill"
+category: "内容社区净化"
+date: "2026-12-26 00:00:00"
+version: "2026-12-26"
+
+rules:
+  - DOMAIN,sugar.zhihu.com,REJECT
+
+http:
+  mitm:
+    - "api.zhihu.com"
+    - "page-info.zhihu.com"
+    - "m-cloud.zhihu.com"
+    - "www.zhihu.com"
+    - "billboard-er.zhihu.com"
+  script:
+    - match: '^https:\/\/www\.zhihu\.com\/zhihu-clean-settings'
+      name: "Zhihu.clean"
+      type: request
+      timeout: 15
+    - match: '^https:\/\/api\.zhihu\.com\/people\/sidebar_card(\?|$)'
+      name: "Zhihu.clean"
+      type: request
+      timeout: 15
+    - match: '^https:\/\/(api|page-info|www|billboard-er)\.zhihu\.com\/(content-distribution-core\/bubble\/common\/show|commercial_api\/(launch_v2|real_time_launch_v2|real_time_second_floor_v2|real_time_pull_refresh_v2|app_float_layer|search_eggs|reward_video|sdk\/prefetch|banners_v3\/[^\/\?]+|(answer|article|question|pin)\/\d+\/bottom-v2)|ad-style-service\/request|me\/guides|guide_center\/strategy|slytherin\/(plus_panel_v2|scene\/coupon_countdown|scenes\/material)|event-center\/recommend\/window|content-promotion\/super-coupon\/remind|members\/[^\/]+\/medal_windows|unlimited\/go\/my_card\/all|related_recommend\/feed\/waterfall|(v\d+\/)?topstory\/hot-lists?\/everyone-seeing|rhea\/qa_ad_card\/.+|api\/v1\/blue_page\/superquestion\/\d+\/answer\/\d+\/coupon|api\/v4\/(answers|articles|pins)\/\d+\/recommendations|api\/v4\/(answers|articles)\/\d+\/included-column|api\/v4\/search\/related_queries\/(answer|article|pin)\/\d+|api\/v4\/crm\/(answer|article|question|pin)\/\d+\/advisor_cards|api\/v4\/creator\/people\/[^\/]+\/promotion|search\/(preset_words|recommend_query\/v2(\/tabs)?|hot_search))(\?|$)'
+      name: "Zhihu.clean"
+      type: request
+      timeout: 15
+    - match: '^https:\/\/api\.zhihu\.com\/unify-consumption\/convenient_entrance_panel(\?|$)'
+      name: "Zhihu.clean"
+      type: response
+      require-body: true
+      max-size: -1
+      timeout: 15
+    - match: '^https:\/\/api\.zhihu\.com\/lab\/api\/config(\?|$)'
+      name: "Zhihu.clean"
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: -1
+      timeout: 15
+    - match: '^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/zhihu\/config\/all(\?|$)'
+      name: "Zhihu.clean"
+      type: response
+      require-body: true
+      max-size: -1
+      timeout: 15
+    - match: '^https:\/\/api\.zhihu\.com\/(unlimited\/go\/my_card\/all|people\/[^\/]+\/profile(\/tab)?)(\?|$)'
+      name: "Zhihu.clean"
+      type: response
+      require-body: true
+      max-size: -1
+      timeout: 15
+    - match: '^https:\/\/(api|page-info|www|billboard-er)\.zhihu\.com\/((v\d+\/)?topstory\/(recommend|hot-lists?\/[^\/\?]+)|root\/tab\/v2|search\/tabs|api\/v4\/search\/clicked_recommendation|search_v3|moments\/contacts|moments_v3|(v4\/)?questions\/\d+\/(feeds|answers)|v5\.1\/topics\/\d+\/feeds\/[^\/\?]+|rings\/v1\/\d+\/feeds\/[^\/\?]+|(answers|articles|pins)\/v2\/\d+|appview\/v2\/(answer|article)\/\d+|(simple-)?next-render|comment_v5\/[^\/]+\/\d+\/(list-headers|root_comment))(\?|$)'
+      name: "Zhihu.clean"
+      type: response
+      require-body: true
+      max-size: -1
+      timeout: 15
+
+script-providers:
+  "Zhihu.clean":
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/zhihu.js"
+    interval: 86400

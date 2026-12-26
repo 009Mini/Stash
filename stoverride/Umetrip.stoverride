@@ -1,0 +1,44 @@
+name: "航旅纵横去广告"
+desc: |-
+  精简航旅纵横首页与我的页面，移除开屏广告、信息流广告和页面营销模块。
+  规则与 URL Rewrite 使用 Stash 原生能力；复杂二进制响应由仓库内脚本处理，不含内联 JavaScript。
+author: |-
+  杏九
+  009Mini
+homepage: "https://github.com/xingjiu29/Umetrip"
+icon: "airplane"
+category: "出行净化"
+date: "2026-12-26 00:00:00"
+version: "2026-12-26"
+
+rules:
+  - DOMAIN,sensors.umetrip.com.cn,REJECT
+  - DOMAIN,analytics.umetrip.com,REJECT
+
+http:
+  mitm:
+    - "umerp.umetrip.com"
+    - "umerp.umetrip.com.cn"
+    - "home.umetrip.com"
+    - "bkclient.umetrip.com.cn"
+    - "discardrp.umetrip.com"
+    - "startup.umetrip.com"
+    - "oss.umetrip.com"
+    - "umehome.umetrip.com"
+    - "sns.umetrip.com"
+    - "appmsg.umetrip.com"
+  url-rewrite:
+    - '^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native - reject'
+    - '^https?:\/\/oss\.umetrip\.com\/fs\/advert\/polite - reject-dict'
+  script:
+    - match: '^https?:\/\/(bkclient|umerp|home|umehome|sns|appmsg)\.umetrip\.com(\.cn)?\/gateway\/api\/umetrip\/native(?:\?.*)?$'
+      name: "Umetrip.response"
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 30
+
+script-providers:
+  "Umetrip.response":
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/umetrip.js"
+    interval: 86400

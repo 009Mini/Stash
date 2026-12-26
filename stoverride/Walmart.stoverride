@@ -1,0 +1,53 @@
+name: "沃尔玛去广告"
+desc: |-
+  移除开屏广告、首页新人三单、搜索框填充词、搜索发现、购物车与我的页推荐瀑布流，
+  以及我的页领购物卡营销行和体验调研横幅。
+  规则、URL Rewrite 与 Header Rewrite 使用 Stash 原生能力；响应净化由仓库内脚本处理，不含内联 JavaScript。
+author: |-
+  杏九
+  009Mini
+homepage: "https://github.com/xingjiu29/Walmart"
+icon: "bag.fill"
+category: "购物净化"
+date: "2026-12-26 00:00:00"
+version: "2026-12-26"
+
+arguments-version: 1
+arguments:
+  walmart_hide_newcomer:
+    type: switch
+    title: 首页隐藏「新人三单」
+    description: 开启后移除首页新人三单活动模块，关闭即可恢复
+    default: true
+  walmart_hide_card_row:
+    type: switch
+    title: 我的页隐藏「领购物卡」营销行
+    description: 开启后移除我的页领购物卡、简单报、免费领卡等营销图标行，关闭即可恢复
+    default: true
+
+rules:
+  - AND,((DOMAIN,api-hyper.walmartmobile.cn),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+  - AND,((DOMAIN,api-hyper.walmartmobile.cn),(PROTOCOL,QUIC)),REJECT
+
+http:
+  mitm:
+    - "api-hyper.walmartmobile.cn"
+  header-rewrite:
+    - '^https?:\/\/api-hyper\.walmartmobile\.cn\/ request-replace Accept-Encoding gzip'
+    - '^https?:\/\/api-hyper\.walmartmobile\.cn\/ request-del available-dictionary'
+    - '^https?:\/\/api-hyper\.walmartmobile\.cn\/ request-del Available-Dictionary'
+    - '^https?:\/\/api-hyper\.walmartmobile\.cn\/ request-del x-zstd'
+    - '^https?:\/\/api-hyper\.walmartmobile\.cn\/ request-del X-Zstd'
+  script:
+    - match: '^https?:\/\/api-hyper\.walmartmobile\.cn\/'
+      name: "Walmart.response"
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 15
+      argument: '{"walmart_hide_newcomer":${args.walmart_hide_newcomer|json},"walmart_hide_card_row":${args.walmart_hide_card_row|json}}'
+
+script-providers:
+  "Walmart.response":
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/walmart.js"
+    interval: 86400
