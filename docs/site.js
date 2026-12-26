@@ -32,14 +32,22 @@ function installLink(label, filename) {
   return anchor(label, 'stash://install-override?url=' + encodeURIComponent(rawBase + filename), 'primary');
 }
 
+function formatUpdatedAt(value) {
+  if (!value) return '';
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}:\d{2})/.exec(value);
+  return match ? `${match[1]} ${match[2]}` : value;
+}
+
 function showDetails(resource) {
   const title = element('h2', resource.name);
   title.id = 'details-title';
   const fields = element('dl');
-  const rows = [['作者', resource.author], ['来源版本 / 日期', resource.version], ['状态', statuses[resource.status] || '待审核']];
+  const rows = [['作者', resource.author], ['来源版本 / 日期', resource.version], ['更新时间', formatUpdatedAt(resource.updatedAt)], ['状态', statuses[resource.status] || '待审核']];
   if (resource.schedule) rows.push(['原任务时间', resource.schedule]);
   if (resource.status === 'published') rows.push(['适配', '009Mini']);
-  for (const [label, value] of rows) fields.append(element('dt', label), element('dd', value));
+  for (const [label, value] of rows) {
+    if (value) fields.append(element('dt', label), element('dd', value));
+  }
   const actions = element('div', '', 'actions');
   if (resource.status === 'published') {
     const files = resource.files || {};
@@ -70,6 +78,8 @@ function resourceCard(resource) {
   card.dataset.resource = resource.id;
   const main = element('span', '', 'card-main');
   main.append(element('span', categories[resource.category], 'card-category'), element('strong', resource.name, 'card-title'));
+  const updatedAt = formatUpdatedAt(resource.updatedAt);
+  if (updatedAt) main.append(element('span', `更新 ${updatedAt}`, 'card-updated'));
   const arrow = element('span', '›', 'card-arrow');
   arrow.setAttribute('aria-hidden', 'true');
   card.append(
@@ -93,7 +103,7 @@ function render() {
   const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const visible = resources.filter(resource => {
     const matchesCategory = category === 'all' || resource.category === category;
-    const haystack = [resource.name, resource.description, categories[resource.category], resource.source, resource.author].join(' ').toLowerCase();
+    const haystack = [resource.name, resource.description, categories[resource.category], resource.source, resource.author, resource.updatedAt].join(' ').toLowerCase();
     return matchesCategory && words.every(word => haystack.includes(word));
   });
   count.textContent = `${visible.length} 项资源`;
@@ -109,7 +119,7 @@ dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
 
-fetch('resources.json?v=20261226-1').then(response => {
+fetch('resources.json?v=20261226-2').then(response => {
   if (!response.ok) throw new Error(String(response.status));
   return response.json();
 }).then(catalog => {
