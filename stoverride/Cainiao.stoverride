@@ -24,18 +24,18 @@ rules:
   - DOMAIN,mugw.alipay.com,REJECT-NO-DROP
   - DOMAIN,aquic.alipay.com,REJECT-NO-DROP
   - DOMAIN,streamgw-quic.alipay.com,REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,cn-acs.m.cainiao.com)),REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,e2e-mtop.cainiao.com)),REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,netflow-mtop.cainiao.com)),REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,netflow-reply-mtop.cainiao.com)),REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,home-bff-mtop.cainiao.com)),REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,nbpushcenter-mtop.cainiao.com)),REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,cnactivitycenter-mtop.cainiao.com)),REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,cn-lde-mtop.cainiao.com)),REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,acs-m.conso.cainiao.com)),REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,guide-acs.m.taobao.com)),REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,mobilegw.alipay.com)),REJECT-NO-DROP
-  - AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,mobilegw-sibling.alipay.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,cn-acs.m.cainiao.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,e2e-mtop.cainiao.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,netflow-mtop.cainiao.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,netflow-reply-mtop.cainiao.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,home-bff-mtop.cainiao.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,nbpushcenter-mtop.cainiao.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,cnactivitycenter-mtop.cainiao.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,cn-lde-mtop.cainiao.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,acs-m.conso.cainiao.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,guide-acs.m.taobao.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,mobilegw.alipay.com)),REJECT-NO-DROP
+  - AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN,mobilegw-sibling.alipay.com)),REJECT-NO-DROP
   - DOMAIN,adtrack.qianwen.com,REJECT-NO-DROP
   - DOMAIN,unet.ucweb.com,REJECT-NO-DROP
   - DOMAIN,tnc3-alisc1.zijieapi.com,REJECT-NO-DROP

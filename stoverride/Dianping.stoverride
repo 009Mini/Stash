@@ -27,7 +27,7 @@ rules:
   - DOMAIN,shark-default.meituan.com,REJECT
   - AND,((DOMAIN-SUFFIX,dianping.com),(DOMAIN-KEYWORD,mquic-)),REJECT
   - AND,((DOMAIN-SUFFIX,dianping.com),(PROTOCOL,QUIC)),REJECT
-  - AND,((DOMAIN,mapi.dianping.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+  - AND,((DOMAIN,mapi.dianping.com),(DST-PORT,443),(NOT,((PROTOCOL,TLS)))),REJECT
   - DOMAIN,httpdns.meituan.com,REJECT
   - DOMAIN,httpdnsvip.meituan.com,REJECT
   - DOMAIN,httpdnsmultiapi.meituan.com,REJECT

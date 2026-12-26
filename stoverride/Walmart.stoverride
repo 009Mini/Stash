@@ -26,7 +26,7 @@ arguments:
     default: true
 
 rules:
-  - AND,((DOMAIN,api-hyper.walmartmobile.cn),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+  - AND,((DOMAIN,api-hyper.walmartmobile.cn),(DST-PORT,443),(NOT,((PROTOCOL,TLS)))),REJECT
   - AND,((DOMAIN,api-hyper.walmartmobile.cn),(PROTOCOL,QUIC)),REJECT
 
 http:
