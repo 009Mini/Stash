@@ -74,7 +74,6 @@ http:
       type: response
       require-body: true
       binary-mode: true
-      max-size: -1
       timeout: 15
       argument: '{"home_hide_feed":${args.home_hide_feed|json},"hide_tab_city":false,"hide_tab_hottopic":true,"hide_tab_nearby":true,"hide_tab_follow":true,"hide_tab_pocket":true,"hide_tab_waimai":true,"hide_tab_weekend":true,"hide_tab_travel":true,"hide_sidebar_float":true,"my_hide_wallet_row":true,"hide_note_center":true,"hide_checkin_review_cards":true}'
     - match: '^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin'
@@ -82,7 +81,6 @@ http:
       type: response
       require-body: true
       binary-mode: true
-      max-size: -1
       timeout: 15
       argument: '{"hide_king_meishi":false,"hide_king_xiuxian":false,"hide_king_jiudian":true,"hide_king_jingdian":true,"hide_king_waimai":true,"hide_king_yiliao":true,"hide_king_tejia":true,"hide_king_shangchang":true,"hide_king_yangche":true,"hide_king_dianying":false,"hide_king_shenghuo":true,"hide_king_shangou":true,"hide_king_xiaoxiang":true,"hide_king_kanbing":true,"hide_king_lifa":true,"hide_king_anmo":true,"hide_king_xiyu":true,"hide_king_ktv":true,"hide_king_yimei":true,"hide_king_jiuba":true,"hide_king_jianshen":true,"hide_king_qinzi":true,"hide_king_spa":true,"hide_king_zizhi":true,"hide_king_all":false,"hide_king_yuangongcan":true,"hide_king_yuangongchalv":true,"hide_king_chongwu":true,"hide_king_liren":true}'
     - match: '^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam'
@@ -90,7 +88,6 @@ http:
       type: response
       require-body: true
       binary-mode: false
-      max-size: -1
       timeout: 10
 
 script-providers:

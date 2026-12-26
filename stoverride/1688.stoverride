@@ -63,7 +63,6 @@ http:
       type: response
       require-body: true
       binary-mode: false
-      max-size: -1
       timeout: 15
       argument: '{"home_hide_zgc":true,"home_hide_gyp":true,"tab_hide_maozi":${args.hide_home_channels|json},"tab_hide_shoushi":${args.hide_home_channels|json},"tab_hide_gongzai":${args.hide_home_channels|json},"tab_hide_chufang":${args.hide_home_channels|json},"tab_hide_jujia":${args.hide_home_channels|json},"tab_hide_jiajufu":${args.hide_home_channels|json},"tab_hide_gaodian":${args.hide_home_channels|json},"tab_hide_shipin":${args.hide_home_channels|json},"tab_hide_zhuomian":${args.hide_home_channels|json},"tab_hide_qingjie":${args.hide_home_channels|json},"tab_hide_zhipin":${args.hide_home_channels|json},"tab_hide_nvxie":${args.hide_home_channels|json},"tab_hide_fashi":${args.hide_home_channels|json},"tab_hide_shouna":${args.hide_home_channels|json},"tab_hide_baodai":${args.hide_home_channels|json},"tab_hide_other":${args.hide_home_channels|json},"home_hide_newuser_card":true,"home_hide_doorway":true,"home_hide_maybe_like":true,"search_hide_hotword":true,"search_hide_discovery":true,"search_hide_hotrank":true,"mine_hide_newuser_card":true,"zgc_hide_modules":true,"gyp_hide_modules":true}'
 

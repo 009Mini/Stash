@@ -78,7 +78,6 @@ http:
       name: "Cainiao.clean"
       type: request
       require-body: true
-      max-size: -1
       timeout: 15
     - match: '^https?:\/\/(netflow-mtop\.cainiao\.com|netflow-reply-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com|nbpushcenter-mtop\.cainiao\.com|cnactivitycenter-mtop\.cainiao\.com|cn-acs\.m\.cainiao\.com|acs-m\.conso\.cainiao\.com|guide-acs\.m\.taobao\.com)\/(gw|h5)\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index(\.cn)?|mtop\.cainiao\.adx\.flyad\.getad(\.cn)?|mtop\.cainiao\.pubaccount\.daily\.task\.activity\.task\.query(\.cn)?|mtop\.cainiao\.tdwxgateway\.common\.official\.follow\.guide(\.cn)?|mtop\.cainiao\.tdwxgateway\.feedback\.batch\.query\.info\.v2(\.cn)?|mtop\.cainiao\.tdwxgateway\.notify\.recommend(\.cn)?|mtop\.cainiao\.tdwxgateway\.longquan\.getresourcecontent(\.cn)?|mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent(\.cn)?|mtop\.cainiao\.tdbuyer\.query\.alipay\.notify\.msg\.template\.subscribe(\.cn)?|mtop\.cainiao\.adkeyword\.get(\.cn)?|mtop\.cainiao\.tdbuyer\.agent\.activity\.title\.config(\.cn)?|mtop\.cainiao\.app\.home\.v90\.bottom\.area(\.cn)?|mtop\.cainiao\.school\.homedelivery\.app\.home\.entry\.bubble(\.cn)?|mtop\.cainiao\.pickup\.business\.alipay\.user\.growth\.feeds\.query(\.cn)?|mtop\.cainiao\.pickup\.popup\.getnextpopupforalipay(\.cn)?|mtop\.cnmd\.pickup\.ads\.(show\.queryadvertisement|reply\.replyexpose\.batch)|mtop\.cainiao\.app\.home\.tabbar\.marketing\.get(\.cn)?|mtop\.cainiao\.nbpushcenter\.package\.homepage\.pop(\.cn)?|mtop\.cnactivitycenter\.feedsactivity\.queryexpandprogress(\.cn)?|mtop\.cainiao\.tdbuyer\.user\.vip88\.guide\.material\.get(\.cn)?|mtop\.cainiao\.(guoguo\.(tdwxgateway\.)?ads\.(expose\.mreply|expose\.reply|click\.reply|close\.reply)|global\.cngcf\.ads\.expose\.mreply)(\.cn)?)\/'
       name: "Cainiao.clean"
@@ -92,19 +91,16 @@ http:
       name: "Cainiao.clean"
       type: response
       require-body: true
-      max-size: -1
       timeout: 15
     - match: '^https?:\/\/(cn-acs\.m\.cainiao\.com|e2e-mtop\.cainiao\.com|netflow-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com|cn-lde-mtop\.cainiao\.com|acs-m\.conso\.cainiao\.com|guide-acs\.m\.taobao\.com)\/(gw|h5)\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(mshow|show(\.login)?|batch\.show(\.v2)?)(\.cn)?|mtop\.cainiao\.guoguo\.tdwxgateway\.ads\.show(\.cn)?|mtop\.cainiao\.global\.cngcf\.(nbnetflow\.(customer\.)?ads\.m?show|poplayer\.pull|ad\.render)(\.cn)?|mtop\.cainiao\.pickup\.alipay\.yz(\.tabthree)?\.resource\.home\.(header|footer)(\.cn)?|mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(\.cn)?|mtop\.cainiao\.bff\.engine\.home\.main(\.cn)?|mtop\.cainiao\.tdbuyer\.cvr\.user\.strategy(\.cn)?|mtop\.cainiao\.tdservicedisplay\.service\.list\.discount(\.cn)?|mtop\.cainiao\.tdbuyer\.cusmer\.group\.international\.get\.global(\.cn)?|mtop\.cainiao\.lde\.detail\.ordercode\.mailno\.rescode\.get(\.cn)?)\/'
       name: "Cainiao.clean"
       type: response
       require-body: true
-      max-size: -1
       timeout: 15
     - match: '^https?:\/\/page\.cainiao\.com\/mcn\/union-post(\/index\.html)?(\?|#|$)'
       name: "Cainiao.clean"
       type: response
       require-body: true
-      max-size: -1
       timeout: 15
 
 script-providers:

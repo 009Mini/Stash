@@ -155,27 +155,23 @@ http:
       name: "Taobao.clean"
       type: response
       require-body: true
-      max-size: -1
       timeout: 15
       argument: '{"hide_home_icon_bar":${args.hide_home_icon_bar|json},"tab_hide_shangou":false,"tab_hide_guobu":true,"tab_hide_double12":true,"tab_hide_fliggy":true,"tab_hide_chuanda":true,"tab_hide_jujia":true,"tab_hide_meishi":true,"tab_hide_shuma":true,"tab_hide_xinpin":true,"tab_hide_yundong":true,"tab_hide_meizhuang":true,"tab_hide_huwai":true,"tab_hide_muying":true,"tab_hide_qiche":true,"tab_hide_yuanchandi":true,"tab_hide_shepin":true,"tab_hide_chaowan":true,"tab_hide_shuangdan":true,"tab_hide_chongwu":true,"tab_hide_chaojilijian":true,"tab_hide_shengqianzhou":true,"tab_hide_unknown":true,"mine_hide_coupon_card":true}'
     - match: '^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:reborn\.mclaren(?:\.(?:async|stream|pageback\.stream))?|mclaren\.menue\.(?:get|general\.view)|volvo\.mytaobao)\/'
       name: "Taobao.clean"
       type: response
       require-body: true
-      max-size: -1
       timeout: 15
       argument: '{"hide_home_icon_bar":${args.hide_home_icon_bar|json},"tab_hide_shangou":false,"tab_hide_guobu":true,"tab_hide_double12":true,"tab_hide_fliggy":true,"tab_hide_chuanda":true,"tab_hide_jujia":true,"tab_hide_meishi":true,"tab_hide_shuma":true,"tab_hide_xinpin":true,"tab_hide_yundong":true,"tab_hide_meizhuang":true,"tab_hide_huwai":true,"tab_hide_muying":true,"tab_hide_qiche":true,"tab_hide_yuanchandi":true,"tab_hide_shepin":true,"tab_hide_chaowan":true,"tab_hide_shuangdan":true,"tab_hide_chongwu":true,"tab_hide_chaojilijian":true,"tab_hide_shengqianzhou":true,"tab_hide_unknown":true,"mine_hide_coupon_card":true}'
     - match: '^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:trade\.(?:(?:query|update)\.bag|receipt\.rendersimplepaysuccess)|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0|taobao\.(?:detail\.data\.get|newbuy\.data\.(?:adjust|build)|bentley\.plugin\.account\.batch|wireless\.amp\.imba\.sync\.rebase|alimp\.bentley\.msg\.deliver|shot\.resources\.load|upp\.service\.gateway|mp\.ucp\.forward\.gateway|regera\.searchbar\.get)|trade\.order\.build|guge\.guangguang\.redpoint)\/'
       name: "Taobao.clean"
       type: response
       require-body: true
-      max-size: -1
       timeout: 15
     - match: '^https?:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev1(?:\.meishi)?|channel\.eat\.homepagev1|card\.carddatarecallfacade|newretail\.drug\.channelv1(?:\.collection)?)\/'
       name: "Taobao.clean"
       type: response
       require-body: true
-      max-size: -1
       timeout: 15
 
 script-providers:
