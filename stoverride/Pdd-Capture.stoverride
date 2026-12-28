@@ -11,7 +11,7 @@ author: |-
 homepage: "https://github.com/ZenmoFeiShi/Qx"
 icon: "https://raw.githubusercontent.com/009Mini/icon/main/apps/pinduoduo.png"
 category: "签到"
-date: "2026-12-28 22:22:25"
+date: "2026-12-28 22:30:35"
 version: "1.2.0"
 
 http:
@@ -21,19 +21,19 @@ http:
     - "mobile.yangkeduo.com"
   script:
     - match: "^https?://m\\.pinduoduo\\.net/"
-      name: Pdd.signin
+      name: Pdd.capture
       type: "request"
       timeout: 15
     - match: "^https?://api\\.pinduoduo\\.com/"
-      name: Pdd.signin
+      name: Pdd.capture
       type: "request"
       timeout: 15
     - match: "^https?://mobile\\.yangkeduo\\.com/"
-      name: Pdd.signin
+      name: Pdd.capture
       type: "request"
       timeout: 15
 
 script-providers:
-  Pdd.signin:
+  Pdd.capture:
     url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/pdddk.js"
     interval: 86400

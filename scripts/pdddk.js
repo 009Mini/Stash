@@ -2,7 +2,7 @@
 // 作者: TG@ZenMoFiShi, 009Mini
 // 原 Quantumult X 脚本: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.2.0
 // 目标环境: 最新 Stash TestFlight 5.x
-// 说明: 保留原脚本的签名与业务逻辑，通过兼容层接入 Stash 的存储、通知与网络接口
+// 说明: 保留原脚本的签名与业务逻辑，使用 Stash 原生存储、通知与网络接口
 
 const __stashArgs = (() => {
   try {
@@ -12,62 +12,40 @@ const __stashArgs = (() => {
   } catch (_) { return {}; }
 })();
 
-if (typeof globalThis.$prefs === 'undefined') {
-  globalThis.$prefs = {
-    valueForKey(key) { return $persistentStore.read(key); },
-    setValueForKey(value, key) { return $persistentStore.write(value, key); },
-    removeValueForKey(key) { return $persistentStore.write(null, key); },
-  };
-}
-
-if (typeof globalThis.$notify === 'undefined') {
-  globalThis.$notify = function (title, subtitle, body) {
-    if (__stashArgs.notify === false || String(__stashArgs.notify).toLowerCase() === 'false') {
-      console.log('[' + title + '] ' + (subtitle || '') + (body ? '\n' + body : ''));
-      return;
-    }
-    $notification.post(String(title || ''), String(subtitle || ''), String(body || ''));
-  };
-}
-
-if (typeof globalThis.$task === 'undefined') {
-  globalThis.$task = {
-    fetch(options) {
-      return new Promise((resolve, reject) => {
-        const optionsObject = options || {};
-        const nested = optionsObject.opts || {};
-        const policy = String(__stashArgs.proxyPolicy || nested.policy || optionsObject.policy || '').trim();
-        const headers = Object.assign({}, optionsObject.headers || {});
-        if (policy) headers['X-Stash-Selected-Proxy'] = policy.toLowerCase() === 'direct' ? 'DIRECT' : encodeURIComponent(policy);
-        const request = {
-          url: optionsObject.url,
-          headers,
-          body: optionsObject.body,
-        };
-        if (optionsObject.timeout !== undefined) request.timeout = optionsObject.timeout;
-        if (nested.redirection !== undefined) request['auto-redirect'] = Boolean(nested.redirection);
-        const method = String(optionsObject.method || 'GET').toLowerCase();
-        const send = typeof $httpClient[method] === 'function' ? $httpClient[method] : $httpClient.post;
-        send(request, (error, response, data) => {
-          if (error) { reject(error); return; }
-          const status = response && (response.status !== undefined ? response.status : response.statusCode);
-          const responseHeaders = response && response.headers ? response.headers : (response || {});
-          let body = data === undefined || data === null ? '' : data;
-          if (typeof body !== 'string') {
-            try { body = JSON.stringify(body); } catch (_) { body = String(body); }
-          }
-          resolve({ status, statusCode: status, headers: responseHeaders, body });
-        });
-      });
-    },
-  };
-}
-
 const PDD_NAME = "拼多多打卡";
-const PDD_STATE_KEY = "pdd_qx_state_v1";
+const PDD_STATE_KEY = "pdd_stash_state_v1";
+const PDD_LEGACY_STATE_KEY = "pdd_qx_state_v1";
 const PDD_API_BASE = "https://m.pinduoduo.net/proxy/api/api";
 const PDD_DEFAULT_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Model/iPhone15,3 phh_ios_version/8.35.0 phh_ios_build/202612071710 pversion/0";
 const PDD_PAGE_URL = "https://m.pinduoduo.net/tandy_vase.html?__rp_name=xbrand_points_landing&_pdd_fs=1&_pdd_tc=ffffff&_pdd_sbs=1&access_from=home&anchor_module=point_sign_module";
+
+function pddFetch(options) {
+    return new Promise((resolve, reject) => {
+        const optionsObject = options || {};
+        const policy = String(__stashArgs.proxyPolicy || optionsObject.policy || '').trim();
+        const headers = Object.assign({}, optionsObject.headers || {});
+        if (policy) headers['X-Stash-Selected-Proxy'] = policy.toLowerCase() === 'direct' ? 'DIRECT' : encodeURIComponent(policy);
+        const request = {
+            url: optionsObject.url,
+            headers,
+            body: optionsObject.body,
+        };
+        if (optionsObject.timeout !== undefined) request.timeout = optionsObject.timeout;
+        if (optionsObject.redirection !== undefined) request['auto-redirect'] = Boolean(optionsObject.redirection);
+        const method = String(optionsObject.method || 'GET').toLowerCase();
+        const send = typeof $httpClient[method] === 'function' ? $httpClient[method] : $httpClient.post;
+        send(request, (error, response, data) => {
+            if (error) { reject(error); return; }
+            const status = response && (response.status !== undefined ? response.status : response.statusCode);
+            const responseHeaders = response && response.headers ? response.headers : (response || {});
+            let body = data === undefined || data === null ? '' : data;
+            if (typeof body !== 'string') {
+                try { body = JSON.stringify(body); } catch (_) { body = String(body); }
+            }
+            resolve({ status, statusCode: status, headers: responseHeaders, body });
+        });
+    });
+}
 
 function pddHeader(headers, name) {
     const keys = Object.keys(headers || {});
@@ -80,20 +58,31 @@ function pddHeader(headers, name) {
 
 function pddLoad() {
     try {
-        const raw = $prefs.valueForKey(PDD_STATE_KEY);
+        let raw = $persistentStore.read(PDD_STATE_KEY);
+        let migrated = false;
+        if (!raw) {
+            raw = $persistentStore.read(PDD_LEGACY_STATE_KEY);
+            migrated = Boolean(raw);
+        }
         const obj = JSON.parse(raw || "{}");
-        return obj && typeof obj === "object" ? obj : {};
+        if (!obj || typeof obj !== "object") return {};
+        if (migrated) $persistentStore.write(JSON.stringify(obj), PDD_STATE_KEY);
+        return obj;
     } catch (e) {
         return {};
     }
 }
 
 function pddSave(state) {
-    $prefs.setValueForKey(JSON.stringify(state), PDD_STATE_KEY);
+    $persistentStore.write(JSON.stringify(state), PDD_STATE_KEY);
 }
 
 function pddNotify(title, body) {
-    $notify(PDD_NAME, title, body || "");
+    if (__stashArgs.notify === false || String(__stashArgs.notify).toLowerCase() === 'false') {
+        console.log('[' + PDD_NAME + '] ' + (title || '') + (body ? '\n' + body : ''));
+        return;
+    }
+    $notification.post(PDD_NAME, String(title || ''), String(body || ''));
 }
 
 function pddLog(text) {
@@ -321,7 +310,7 @@ function pddPost(st, path, payload) {
             settled = true;
             reject(new Error("请求超时"));
         }, 20000);
-        $task.fetch(opts).then(res => {
+        pddFetch(opts).then(res => {
             if (settled) return;
             settled = true;
             clearTimeout(timer);
@@ -571,7 +560,7 @@ function pddFetchPage(url, st) {
             settled = true;
             reject(new Error("请求超时"));
         }, 20000);
-        $task.fetch({ url: url, method: "GET", headers: headers }).then(res => {
+        pddFetch({ url: url, method: "GET", headers: headers }).then(res => {
             if (settled) return;
             settled = true;
             clearTimeout(timer);
