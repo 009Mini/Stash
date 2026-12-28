@@ -11,16 +11,8 @@ author: |-
 homepage: "https://github.com/ZenmoFeiShi/Qx"
 icon: "https://raw.githubusercontent.com/009Mini/icon/main/apps/pinduoduo.png"
 category: "签到"
-date: "2026-12-28 00:00:00"
+date: "2026-12-28 22:22:25"
 version: "1.2.0"
-
-arguments-version: 1
-arguments:
-  notify:
-    type: switch
-    title: 系统通知
-    description: 执行成功或失败时发送系统通知，关闭后仅写入脚本日志
-    default: true
 
 http:
   mitm:
@@ -29,17 +21,17 @@ http:
     - "mobile.yangkeduo.com"
   script:
     - match: "^https?://m\\.pinduoduo\\.net/"
+      name: Pdd.signin
       type: "request"
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
     - match: "^https?://api\\.pinduoduo\\.com/"
+      name: Pdd.signin
       type: "request"
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
     - match: "^https?://mobile\\.yangkeduo\\.com/"
+      name: Pdd.signin
       type: "request"
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
 
 script-providers:
   Pdd.signin:
