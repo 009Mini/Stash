@@ -2,7 +2,8 @@ name: Stash 配置转换
 desc: |-
   使用此覆写会覆盖原配置对应字段的内容
   作者: @009Mini
-  最后更新时间: 2026-12-11
+  最后更新时间: 2026-12-28
+date: "2026-12-28 00:00:00"
 icon: "https://raw.githubusercontent.com/009Mini/icon/main/apps/Stash.png"
 
 proxy-groups: #!replace
