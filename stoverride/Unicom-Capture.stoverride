@@ -1,0 +1,31 @@
+# 上游：https://github.com/Tag36/Surge/blob/bbc20a457614aede09d283ae4569fd12eaafde83/unicom.sgmodule
+# 上游脚本：unicom_sign.js v1.0.6（commit bbc20a457614aede09d283ae4569fd12eaafde83）
+# 本覆写不包含内联 JavaScript，脚本由 009Mini/Stash 仓库提供。
+
+name: 中国联通签到：获取登录状态
+desc: 临时抓取中国联通 App 与活动页登录凭证。保存所需账号后即可关闭本覆写，不必长期开启 MITM。日常签到请启用对应的“每日任务”覆写。
+author: |-
+  Tag36
+  009Mini
+homepage: https://github.com/Tag36/Surge
+icon: https://raw.githubusercontent.com/009Mini/icon/main/stash/apps/levi-chinaunicom-4afa24a6f6.png
+category: 签到
+date: "2026-12-28 21:25:00"
+version: "1.0.6"
+
+http:
+  mitm:
+    - loginxx.10010.com
+    - act.10010.com
+    - activity.10010.com
+  script:
+    - name: Unicom.sign
+      match: '^https://(loginxx\.10010\.com/mobileService/onLine\.htm|act\.10010\.com/SigninApp/convert/getTelephone|activity\.10010\.com/sixPalaceGridTurntableLottery/signin/(getIntegral|getContinuous))(\?|$)'
+      type: request
+      require-body: true
+      timeout: 15
+
+script-providers:
+  Unicom.sign:
+    url: https://raw.githubusercontent.com/009Mini/Stash/main/scripts/unicom_sign.js
+    interval: 86400

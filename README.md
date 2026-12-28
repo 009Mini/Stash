@@ -6,7 +6,7 @@
 
 ![Client](https://img.shields.io/badge/Client-Stash-6f42c1?style=flat-square)
 ![Type](https://img.shields.io/badge/Type-Override-2ea44f?style=flat-square)
-![Updated](https://img.shields.io/badge/Updated-2026--12--19-lightgrey?style=flat-square)
+![Updated](https://img.shields.io/badge/Updated-2026--12--28-lightgrey?style=flat-square)
 
 [快速导入](#快速导入) · [内容](#内容) · [目录结构](#目录结构) · [使用说明](#使用说明)
 
@@ -23,6 +23,8 @@
 | PingMe 签到与视频奖励 | `stoverride/PingMe-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/PingMe-Checkin.stoverride) | 每天 08:25 定时运行，参数可调整 |
 | 中国移动获取登录状态 | `stoverride/CMCC-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/CMCC-Capture.stoverride) | 临时保存中国移动 App 与活动页登录状态 |
 | 中国移动签到 | `stoverride/CMCC-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/CMCC-Checkin.stoverride) | 每天 08:05 定时运行，不声明 MITM |
+| 中国联通获取登录状态 | `stoverride/Unicom-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Unicom-Capture.stoverride) | 临时保存中国联通 App 与活动页登录凭证，完成后关闭 |
+| 中国联通签到 | `stoverride/Unicom-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Unicom-Checkin.stoverride) | 每天 08:15 定时运行，不声明 MITM |
 | 美的服务获取登录状态 | `stoverride/Midea-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Midea-Capture.stoverride) | 从小程序响应与请求中保存登录状态 |
 | 美的服务签到 | `stoverride/Midea-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Midea-Checkin.stoverride) | 每天 09:10 定时运行，不声明 MITM |
 | 拼多多获取登录状态 | `stoverride/Pdd-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Pdd-Capture.stoverride) | 保存网页与 App 请求中的 Cookie、token 和风控字段 |
@@ -30,6 +32,7 @@
 | QQ 音乐获取登录状态 | `stoverride/QQMusic-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/QQMusic-Capture.stoverride) | 进入金币签到页时保存登录材料 |
 | QQ 音乐签到 | `stoverride/QQMusic-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/QQMusic-Checkin.stoverride) | 每 5 分钟运行一次，只领取已可领取的奖励 |
 | 中国移动 App 净化 | `stoverride/CMCC-Ad-Clean.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/CMCC-Ad-Clean.stoverride) | 原生 URL Rewrite 配合独立响应脚本，精简首页、导航与提示 |
+| 中国联通净化 | `stoverride/Unicom.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Unicom.stoverride) | 原生规则、URL Rewrite 与图片 Mock 配合仓库内脚本；完整开关使用 App 内“净化设置” |
 | 滴滴出行净化 | `stoverride/Didi-Clean.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Didi-Clean.stoverride) | 完全使用 Stash 原生规则、URL Rewrite 与 response-jq，无脚本 |
 | 阿里巴巴去广告 | `stoverride/1688.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/1688.stoverride) | 原生规则与 Header Rewrite，配合仓库内响应脚本；仅保留一个首页频道开关 |
 | 沃尔玛去广告 | `stoverride/Walmart.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Walmart.stoverride) | 原生规则与 Header Rewrite，配合仓库内响应脚本；保留两个原有开关 |
@@ -71,6 +74,8 @@
 
 `1688.stoverride`、`Walmart.stoverride`、`Cainiao.stoverride`、`Poizon.stoverride`、`Dianping.stoverride`、`Umetrip.stoverride`、`Taobao.stoverride`、`Zhihu.stoverride` 由 XinG9 对应模块适配为 Stash 当前语法：规则、URL Rewrite、Header Rewrite、Mock 和二进制模式尽量使用 Stash 原生能力，复杂动态改写统一由 `scripts/` 下的仓内脚本处理。覆写不包含内联 JavaScript，也不在运行时引用 XinG9 仓库地址；仅保留确有实际选择价值的少量可视化参数。
 
+`Unicom.stoverride` 由 Tag36 的中国联通模块适配为 Stash 当前语法：原生规则、URL Rewrite 与四张本地图片 Mock 配合 `scripts/unicom.js`，完整开关继续使用 App 内“我的 → 净化设置”，因此不重复添加覆写参数。签到能力拆为 `Unicom-Capture.stoverride` 与 `Unicom-Checkin.stoverride`，共用 `scripts/unicom_sign.js`。
+
 ### 脚本
 
 | 文件 | 内容 |
@@ -82,6 +87,8 @@
 | `scripts/pdddk.js` | 拼多多登录状态采集、打卡与任务脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
 | `scripts/qqmusic.js` | QQ 音乐登录状态采集、金币签到与领奖脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
 | `scripts/cmcc-ad-clean.js` | 中国移动 App 响应体净化脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
+| `scripts/unicom.js` | 中国联通 App 响应体净化与内置设置面板脚本，作者 `Tag36`、`009Mini` |
+| `scripts/unicom_sign.js` | 中国联通登录凭证采集与每日多账号签到脚本，作者 `Tag36`、`009Mini` |
 | `scripts/bdyy.js` | 波点音乐响应脚本，来源于 [WeiGiegie/666](https://github.com/WeiGiegie/666) |
 | `scripts/1688.js` | 阿里巴巴去广告响应脚本，原作者杏九，适配署名 `009Mini` |
 | `scripts/walmart.js` | 沃尔玛去广告响应脚本，原作者杏九，适配署名 `009Mini` |
@@ -148,6 +155,8 @@ Stash/
     ├── CMCC-Ad-Clean.stoverride
     ├── CMCC-Capture.stoverride
     ├── CMCC-Checkin.stoverride
+    ├── Unicom-Capture.stoverride
+    ├── Unicom-Checkin.stoverride
     ├── Cainiao.stoverride
     ├── Dianping.stoverride
     ├── Didi-Clean.stoverride
@@ -163,6 +172,7 @@ Stash/
     ├── Spotify.stoverride
     ├── Taobao.stoverride
     ├── Umetrip.stoverride
+    ├── Unicom.stoverride
     ├── Walmart.stoverride
     ├── WeTalk-Capture.stoverride
     ├── WeTalk-Checkin.stoverride
@@ -176,13 +186,14 @@ Stash/
 1. 先备份当前 Stash 配置，尤其是自定义的代理组和规则。
 2. 签到资源先安装并临时启用对应的「获取登录状态」覆写，正常进入 App 完成保存后即可关闭或移除；不要长期开启这些 MITM。
 3. 日常只安装并启用对应的「每日任务」覆写。它只包含 cron，不监听 App 流量；视频次数、通知、出口策略与超时可在覆写参数中修改。
-4. 净化资源可直接安装。滴滴完全使用 Stash 原生规则、URL Rewrite 与 response-jq；新增的八个应用净化覆写采用原生规则与仓库内外部脚本配合的方式，不包含内联 JavaScript。
+4. 净化资源可直接安装。滴滴完全使用 Stash 原生规则、URL Rewrite 与 response-jq；其他应用净化覆写采用原生规则、URL Rewrite 或 Mock 与仓库内外部脚本配合的方式，不包含内联 JavaScript。
 5. 将普通覆写或 Spotify 的 Worker 分发地址添加到 Stash「配置 → 覆写」，并检查合并后的代理组、规则与 DNS 是否符合当前配置。
 
 ## 更新记录
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-12-28 | 新增中国联通净化、凭证抓取与每日签到覆写；脚本迁入仓库，完整开关保留在 App 内设置面板 |
 | 2026-12-28 | 统一更新全部覆写的图标与元数据日期；同步 Prokept 资源更新时间 |
 | 2026-12-26 | 新增 1688、沃尔玛、菜鸟、得物、大众点评、航旅纵横、淘宝、知乎八项净化覆写与独立脚本；更新 Prokept 资源目录 |
 | 2026-12-24 | 新增 Prokept 资源网站；六项签到拆分为采集与每日任务覆写，另加两项净化 |
