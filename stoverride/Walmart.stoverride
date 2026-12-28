@@ -9,7 +9,7 @@ author: |-
 homepage: "https://github.com/xingjiu29/Walmart"
 icon: "https://raw.githubusercontent.com/009Mini/icon/main/apps/Category_Shopping.png"
 category: "购物净化"
-date: "2026-12-28 00:00:00"
+date: "2026-12-28 22:48:39"
 version: "2026-12-26"
 
 arguments-version: 1
@@ -45,7 +45,7 @@ http:
       require-body: true
       binary-mode: false
       timeout: 15
-      argument: '{"walmart_hide_newcomer":${args.walmart_hide_newcomer|json},"walmart_hide_card_row":${args.walmart_hide_card_row|json}}'
+      argument: '{"walmart_hide_newcomer":${args.walmart_hide_newcomer},"walmart_hide_card_row":${args.walmart_hide_card_row}}'
 
 script-providers:
   "Walmart.response":

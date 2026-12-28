@@ -11,35 +11,25 @@ author: |-
 homepage: "https://github.com/ZenmoFeiShi/Qx"
 icon: "https://raw.githubusercontent.com/009Mini/icon/main/stash/apps/levi-pingme-9ff24a626c.png"
 category: "🦊 PingMe"
-date: "2026-12-28 00:00:00"
+date: "2026-12-28 22:48:39"
 version: "1.0.1"
-
-arguments-version: 1
-arguments:
-  notify:
-    type: switch
-    title: 系统通知
-    description: 抓取成功或失败时发送系统通知（关闭后仅写入脚本日志）
-    default: true
 
 http:
   mitm:
     - "api.pingmeapp.net"
   script:
     - match: ^https?:\/\/api\.pingmeapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
-      name: PingMe.signin
+      name: PingMe.capture
       type: request
       require-body: true
       timeout: 10
-      argument: '{"notify":${args.notify|json}}'
     - match: ^https?:\/\/api\.pingmeapp\.com\/app\/getInviteCode
-      name: PingMe.signin
+      name: PingMe.capture
       type: response
       require-body: true
       timeout: 10
-      argument: '{"notify":${args.notify|json}}'
 
 script-providers:
-  PingMe.signin:
+  PingMe.capture:
     url: https://raw.githubusercontent.com/009Mini/Stash/main/scripts/pingme.js
     interval: 86400

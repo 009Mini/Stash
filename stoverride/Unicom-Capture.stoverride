@@ -10,7 +10,7 @@ author: |-
 homepage: https://github.com/Tag36/Surge
 icon: https://raw.githubusercontent.com/009Mini/icon/main/stash/apps/levi-chinaunicom-4afa24a6f6.png
 category: 签到
-date: "2026-12-28 21:25:00"
+date: "2026-12-28 22:48:39"
 version: "1.0.6"
 
 http:
@@ -19,13 +19,13 @@ http:
     - act.10010.com
     - activity.10010.com
   script:
-    - name: Unicom.sign
+    - name: Unicom.capture
       match: '^https://(loginxx\.10010\.com/mobileService/onLine\.htm|act\.10010\.com/SigninApp/convert/getTelephone|activity\.10010\.com/sixPalaceGridTurntableLottery/signin/(getIntegral|getContinuous))(\?|$)'
       type: request
       require-body: true
       timeout: 15
 
 script-providers:
-  Unicom.sign:
+  Unicom.capture:
     url: https://raw.githubusercontent.com/009Mini/Stash/main/scripts/unicom_sign.js
     interval: 86400

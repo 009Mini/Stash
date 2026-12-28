@@ -9,7 +9,7 @@ icon: "https://raw.githubusercontent.com/009Mini/icon/main/stash/apps/wool-bodia
 category: |-
   VIP
 
-date: "2026-12-28 00:00:00"
+date: "2026-12-28 22:48:39"
 
 http:
 
@@ -49,7 +49,6 @@ http:
       name: "bdyy_6"
       type: response
       require-body: true
-      max-size: -1
       timeout: 60
 
 script-providers:

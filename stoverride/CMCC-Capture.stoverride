@@ -11,16 +11,8 @@ author: |-
 homepage: "https://github.com/ZenmoFeiShi/Qx"
 icon: "https://raw.githubusercontent.com/009Mini/icon/main/stash/apps/levi-chinamobile-db6e51dffd.png"
 category: "签到"
-date: "2026-12-28 00:00:00"
+date: "2026-12-28 22:48:39"
 version: "1.0.1"
-
-arguments-version: 1
-arguments:
-  notify:
-    type: switch
-    title: 系统通知
-    description: 执行成功或失败时发送系统通知，关闭后仅写入脚本日志
-    default: true
 
 http:
   mitm:
@@ -28,35 +20,35 @@ http:
     - "client.app.coc.10086.cn"
   script:
     - match: "^https?://wx\\.10086\\.cn/qwhdhub/api/mark/"
+      name: CMCC.capture
       type: "request"
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
     - match: "^https?://wx\\.10086\\.cn/qwhdhub/qwhdmark/"
+      name: CMCC.capture
       type: "response"
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
     - match: "^https?://wx\\.10086\\.cn/qwhdsso/appTokenLogin"
+      name: CMCC.capture
       type: "request"
       require-body: true
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
     - match: "^https?://wx\\.10086\\.cn/qwhdsso/appTokenLogin"
+      name: CMCC.capture
       type: "response"
       require-body: true
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
     - match: "^https?://client\\.app\\.coc\\.10086\\.cn/biz-orange/LN/.+autoLogin"
+      name: CMCC.capture
       type: "request"
       require-body: true
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
     - match: "^https?://client\\.app\\.coc\\.10086\\.cn/biz-orange/LN/.+autoLogin"
+      name: CMCC.capture
       type: "response"
       require-body: true
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
 
 script-providers:
-  CMCC.signin:
+  CMCC.capture:
     url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/cmcc_sign.js"
     interval: 86400

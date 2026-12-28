@@ -10,7 +10,7 @@ author: |-
 homepage: "https://github.com/xingjiu29/Dianping"
 icon: "https://raw.githubusercontent.com/009Mini/icon/main/stash/apps/wool-dianping-50177818ba.png"
 category: "本地生活净化"
-date: "2026-12-28 00:00:00"
+date: "2026-12-28 22:48:39"
 version: "2026-12-26"
 
 arguments-version: 1
@@ -75,7 +75,7 @@ http:
       require-body: true
       binary-mode: true
       timeout: 15
-      argument: '{"home_hide_feed":${args.home_hide_feed|json},"hide_tab_city":false,"hide_tab_hottopic":true,"hide_tab_nearby":true,"hide_tab_follow":true,"hide_tab_pocket":true,"hide_tab_waimai":true,"hide_tab_weekend":true,"hide_tab_travel":true,"hide_sidebar_float":true,"my_hide_wallet_row":true,"hide_note_center":true,"hide_checkin_review_cards":true}'
+      argument: '{"home_hide_feed":${args.home_hide_feed},"hide_tab_city":false,"hide_tab_hottopic":true,"hide_tab_nearby":true,"hide_tab_follow":true,"hide_tab_pocket":true,"hide_tab_waimai":true,"hide_tab_weekend":true,"hide_tab_travel":true,"hide_sidebar_float":true,"my_hide_wallet_row":true,"hide_note_center":true,"hide_checkin_review_cards":true}'
     - match: '^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin'
       name: "Dianping.response"
       type: response

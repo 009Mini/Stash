@@ -11,16 +11,8 @@ author: |-
 homepage: "https://github.com/ZenmoFeiShi/Qx"
 icon: "https://raw.githubusercontent.com/009Mini/icon/main/stash/apps/sliverkiss-midea-edff557f92.png"
 category: "签到"
-date: "2026-12-28 00:00:00"
+date: "2026-12-28 22:48:39"
 version: "1.0.2"
-
-arguments-version: 1
-arguments:
-  notify:
-    type: switch
-    title: 系统通知
-    description: 执行成功或失败时发送系统通知，关闭后仅写入脚本日志
-    default: true
 
 http:
   mitm:
@@ -28,20 +20,20 @@ http:
     - "mcsp-api.midea.com"
   script:
     - match: "^https?://mcsp\\.midea\\.com/api/cms_bff/mcsp-uc-mvip-bff/app/login/wx/mini/getLoginInfo\\.do"
+      name: Midea.capture
       type: "response"
       require-body: true
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
     - match: "^https?://mcsp\\.midea\\.com/api/"
+      name: Midea.capture
       type: "request"
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
     - match: "^https?://mcsp-api\\.midea\\.com/api/"
+      name: Midea.capture
       type: "request"
       timeout: 15
-      argument: "{\"notify\":${args.notify|json}}"
 
 script-providers:
-  Midea.signin:
+  Midea.capture:
     url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/midea.js"
     interval: 86400
