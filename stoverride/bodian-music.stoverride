@@ -5,8 +5,7 @@ desc: |-
   修复内容: 排除 audioUrl / checkRight 匹配，解决播放歌曲只剩提示音的问题
   作者: @009Mini
   脚本来源: https://github.com/WeiGiegie/666
-icon: |-
-  https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BodianMusic.png
+icon: "https://raw.githubusercontent.com/009Mini/icon/main/stash/apps/wool-bodianmusic-da18d87a56.png"
 category: |-
   VIP
 
