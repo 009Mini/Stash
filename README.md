@@ -6,7 +6,7 @@
 
 ![Client](https://img.shields.io/badge/Client-Stash-6f42c1?style=flat-square)
 ![Type](https://img.shields.io/badge/Type-Override-2ea44f?style=flat-square)
-![Updated](https://img.shields.io/badge/Updated-2026--12--28-lightgrey?style=flat-square)
+![Updated](https://img.shields.io/badge/Updated-2026--12--29-lightgrey?style=flat-square)
 
 [快速导入](#快速导入) · [内容](#内容) · [目录结构](#目录结构) · [使用说明](#使用说明)
 
@@ -24,11 +24,12 @@
 | 中国移动获取登录状态 | `stoverride/CMCC-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/CMCC-Capture.stoverride) | 临时保存中国移动 App 与活动页登录状态 |
 | 中国移动签到 | `stoverride/CMCC-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/CMCC-Checkin.stoverride) | 每天 08:05 定时运行，不声明 MITM |
 | 中国联通获取登录状态 | `stoverride/Unicom-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Unicom-Capture.stoverride) | 临时保存中国联通 App 与活动页登录凭证，完成后关闭 |
-| 中国联通签到 | `stoverride/Unicom-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Unicom-Checkin.stoverride) | 每天 08:15 定时运行，不声明 MITM |
+| 中国联通签到 | `stoverride/Unicom-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Unicom-Checkin.stoverride) | 默认每天 08:15 运行，Cron 可在覆写参数中修改；不声明 MITM |
 | 美的服务获取登录状态 | `stoverride/Midea-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Midea-Capture.stoverride) | 从小程序响应与请求中保存登录状态 |
 | 美的服务签到 | `stoverride/Midea-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Midea-Checkin.stoverride) | 每天 09:10 定时运行，不声明 MITM |
 | 拼多多获取登录状态 | `stoverride/Pdd-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Pdd-Capture.stoverride) | 保存网页与 App 请求中的 Cookie、token 和风控字段 |
 | 拼多多打卡 | `stoverride/Pdd-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Pdd-Checkin.stoverride) | 每天 08:18 定时运行，不声明 MITM |
+| 拼多多百亿补贴 Cookie | `stoverride/Pdd-Cookie-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Pdd-Cookie-Capture.stoverride) | 保存 Paperclip 百亿补贴打卡脚本使用的 `pinduoduo_cookie` |
 | QQ 音乐获取登录状态 | `stoverride/QQMusic-Capture.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/QQMusic-Capture.stoverride) | 进入金币签到页时保存登录材料 |
 | QQ 音乐签到 | `stoverride/QQMusic-Checkin.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/QQMusic-Checkin.stoverride) | 每 5 分钟运行一次，只领取已可领取的奖励 |
 | 中国移动 App 净化 | `stoverride/CMCC-Ad-Clean.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/CMCC-Ad-Clean.stoverride) | 原生 URL Rewrite 配合独立响应脚本，精简首页、导航与提示 |
@@ -76,6 +77,8 @@
 
 `Unicom.stoverride` 由 Tag36 的中国联通模块适配为 Stash 当前语法：原生规则、URL Rewrite 与四张本地图片 Mock 配合 `scripts/unicom.js`，完整开关继续使用 App 内“我的 → 净化设置”，因此不重复添加覆写参数。签到能力拆为 `Unicom-Capture.stoverride` 与 `Unicom-Checkin.stoverride`，共用 `scripts/unicom_sign.js`。
 
+`Pdd-Cookie-Capture.stoverride` 仅负责保存 Paperclip 百亿补贴打卡脚本使用的 `pinduoduo_cookie`，与现有 `Pdd-Capture.stoverride` 的登录状态分开，不包含定时任务。
+
 ### 脚本
 
 | 文件 | 内容 |
@@ -85,6 +88,7 @@
 | `scripts/cmcc_sign.js` | 中国移动登录状态采集、签到与自动刷新脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
 | `scripts/midea.js` | 美的服务登录状态采集、刷新与签到脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
 | `scripts/pdddk.js` | 拼多多登录状态采集、打卡与任务脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
+| `scripts/pinduoduo_cookie.js` | 拼多多百亿补贴 Cookie 获取脚本，原作者 `MaYIHEI`，适配署名 `009Mini` |
 | `scripts/qqmusic.js` | QQ 音乐登录状态采集、金币签到与领奖脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
 | `scripts/cmcc-ad-clean.js` | 中国移动 App 响应体净化脚本，作者 `TG@ZenMoFiShi`、`009Mini` |
 | `scripts/unicom.js` | 中国联通 App 响应体净化与内置设置面板脚本，作者 `Tag36`、`009Mini` |
@@ -136,6 +140,7 @@ Stash/
 │   ├── dianping.js
 │   ├── midea.js
 │   ├── pdddk.js
+│   ├── pinduoduo_cookie.js
 │   ├── pingme.js
 │   ├── poizon.js
 │   ├── qqmusic.js
@@ -164,6 +169,7 @@ Stash/
     ├── Midea-Checkin.stoverride
     ├── Pdd-Capture.stoverride
     ├── Pdd-Checkin.stoverride
+    ├── Pdd-Cookie-Capture.stoverride
     ├── PingMe-Capture.stoverride
     ├── PingMe-Checkin.stoverride
     ├── Poizon.stoverride
@@ -193,6 +199,7 @@ Stash/
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-12-29 | 新增拼多多百亿补贴 Cookie 获取覆写与仓内脚本；中国联通签到增加 Cron 可视化参数 |
 | 2026-12-28 | 全量复核覆写规范：修正 Capture 绑定名与缺失的 `name`，移除不稳定的 HTTP 参数展开、无意义的 `max-size` 和正则负向前瞻，同步网页更新时间 |
 | 2026-12-28 | 拼多多脚本改用 Stash 原生存储、通知与网络接口；抓取使用 Pdd.capture 绑定，并移除不稳定的参数展开 |
 | 2026-12-28 | 新增中国联通净化、凭证抓取与每日签到覆写；脚本迁入仓库，完整开关保留在 App 内设置面板 |

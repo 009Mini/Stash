@@ -51,10 +51,10 @@ function showDetails(resource) {
   const actions = element('div', '', 'actions');
   if (resource.status === 'published') {
     const files = resource.files || {};
-    const links = resource.category === 'checkin'
+    const links = (resource.category === 'checkin'
       ? [installLink('安装签到', files.checkin), installLink('获取登录状态', files.capture)]
-      : [installLink('安装覆写', files.override)];
-    if (links.every(Boolean)) actions.append(...links);
+      : [installLink('安装覆写', files.override)]).filter(Boolean);
+    if (links.length) actions.append(...links);
   }
   const sourceUrl = resource.sourceUrl || (sourceBase + encodeURIComponent(resource.source));
   actions.append(anchor('查看原出处 ↗', sourceUrl, 'secondary'));
@@ -119,7 +119,7 @@ dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
 
-fetch('resources.json?v=20261228-8').then(response => {
+fetch('resources.json?v=20261229-1').then(response => {
   if (!response.ok) throw new Error(String(response.status));
   return response.json();
 }).then(catalog => {
