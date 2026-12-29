@@ -1,53 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
   <title id="title">Prokept</title>
-  <desc id="desc">冷白底上的蓝色环流与节点。</desc>
+  <desc id="desc">钴蓝圆角方底上的白色环形 P 标记。</desc>
   <defs>
-    <clipPath id="squircle"><rect width="1024" height="1024" rx="228"/></clipPath>
-    <linearGradient id="bg" x1="124" y1="46" x2="902" y2="994" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset=".5" stop-color="#F1F3F7"/>
-      <stop offset="1" stop-color="#CED3DD"/>
+    <clipPath id="tile">
+      <rect width="1024" height="1024" rx="228"/>
+    </clipPath>
+    <linearGradient id="field" x1="134" y1="72" x2="884" y2="956" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2D8CFF"/>
+      <stop offset=".48" stop-color="#0C5CE7"/>
+      <stop offset="1" stop-color="#06398F"/>
     </linearGradient>
-    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="translate(230 142) rotate(47) scale(760)">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="translate(214 92) rotate(48) scale(774)">
+      <stop stop-color="#8BD9FF" stop-opacity=".38"/>
+      <stop offset=".55" stop-color="#47B5FF" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#0A57DB" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="ring" x1="256" y1="300" x2="788" y2="736" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#62C6FF"/>
-      <stop offset=".42" stop-color="#1889FF"/>
-      <stop offset="1" stop-color="#0049BD"/>
+    <linearGradient id="mark" x1="494" y1="232" x2="524" y2="792" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".58" stop-color="#F7FBFF"/>
+      <stop offset="1" stop-color="#DDEBFF"/>
     </linearGradient>
-    <linearGradient id="orb" x1="680" y1="326" x2="806" y2="444" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#70D0FF"/>
-      <stop offset=".42" stop-color="#1C8CFF"/>
-      <stop offset="1" stop-color="#0051C7"/>
+    <linearGradient id="rim" x1="118" y1="80" x2="894" y2="964" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".34"/>
+      <stop offset=".46" stop-color="#FFFFFF" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#001C53" stop-opacity=".3"/>
     </linearGradient>
-    <linearGradient id="rim" x1="118" y1="62" x2="902" y2="970" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".4"/>
-      <stop offset="1" stop-color="#8B929F" stop-opacity=".65"/>
-    </linearGradient>
-    <mask id="orbitGap" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
-      <rect width="1024" height="1024" fill="#FFFFFF"/>
-      <circle cx="744" cy="382" r="102" fill="#000000"/>
+    <mask id="monogram" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect x="266" y="236" width="118" height="554" rx="59" fill="#FFFFFF"/>
+      <ellipse cx="530" cy="446" rx="238" ry="214" fill="#FFFFFF"/>
+      <ellipse cx="554" cy="446" rx="124" ry="106" fill="#000000"/>
     </mask>
-    <filter id="ringShadow" x="-25%" y="-35%" width="150%" height="180%">
-      <feDropShadow dx="0" dy="28" stdDeviation="24" flood-color="#52657F" flood-opacity=".27"/>
-    </filter>
-    <filter id="orbShadow" x="-70%" y="-70%" width="240%" height="240%">
-      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#004CB9" flood-opacity=".36"/>
-    </filter>
   </defs>
-  <g clip-path="url(#squircle)">
-    <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#field)"/>
     <rect width="1024" height="1024" fill="url(#light)"/>
-    <g mask="url(#orbitGap)" filter="url(#ringShadow)">
-      <ellipse cx="512" cy="512" rx="276" ry="158" transform="rotate(-28 512 512)" fill="none" stroke="url(#ring)" stroke-width="94"/>
-    </g>
-    <circle cx="744" cy="382" r="66" fill="url(#orb)" filter="url(#orbShadow)"/>
-    <circle cx="744" cy="382" r="66" fill="none" stroke="#FFFFFF" stroke-opacity=".52" stroke-width="5"/>
-    <path d="M716 348C733 334 759 335 778 350" fill="none" stroke="#FFFFFF" stroke-opacity=".42" stroke-width="12" stroke-linecap="round"/>
+    <rect width="1024" height="1024" fill="url(#mark)" mask="url(#monogram)"/>
   </g>
-  <rect x="27" y="27" width="970" height="970" rx="203" fill="none" stroke="url(#rim)" stroke-width="4"/>
+  <rect x="12" y="12" width="1000" height="1000" rx="216" fill="none" stroke="url(#rim)" stroke-width="24"/>
 </svg>
