@@ -10,8 +10,8 @@ author: |-
 homepage: "https://github.com/Hey-sayiwanna/Surge-Modules"
 icon: "https://raw.githubusercontent.com/009Mini/icon/main/apps/xianyu.png"
 category: "去广告"
-date: "2026-12-29 14:40:00"
-version: "10.1"
+date: "2026-12-29 17:06:00"
+version: "10.2"
 
 arguments-version: 1
 arguments:
@@ -42,6 +42,12 @@ arguments:
     default: true
 
 rules:
+  - AND,((DOMAIN,acs.m.goofish.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+  - AND,((DOMAIN,g-acs.m.goofish.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+  - AND,((DOMAIN,h5.m.goofish.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+  - AND,((DOMAIN,acs.m.goofish.com),(DST-PORT,443),(NOT,((PROTOCOL,TLS)))),REJECT-NO-DROP
+  - AND,((DOMAIN,g-acs.m.goofish.com),(DST-PORT,443),(NOT,((PROTOCOL,TLS)))),REJECT-NO-DROP
+  - AND,((DOMAIN,h5.m.goofish.com),(DST-PORT,443),(NOT,((PROTOCOL,TLS)))),REJECT-NO-DROP
   - DOMAIN,adashx.m.taobao.com,REJECT
   - DOMAIN,adashxgc.ut.taobao.com,REJECT
   - DOMAIN,h-adashx.ut.taobao.com,REJECT
