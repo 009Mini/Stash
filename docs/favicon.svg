@@ -1,40 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
-  <title id="title">Prokept</title>
-  <desc id="desc">钴蓝圆角方底上的白色环形 P 标记。</desc>
-  <defs>
-    <clipPath id="tile">
-      <rect width="1024" height="1024" rx="228"/>
-    </clipPath>
-    <linearGradient id="field" x1="134" y1="72" x2="884" y2="956" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#2D8CFF"/>
-      <stop offset=".48" stop-color="#0C5CE7"/>
-      <stop offset="1" stop-color="#06398F"/>
-    </linearGradient>
-    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="translate(214 92) rotate(48) scale(774)">
-      <stop stop-color="#8BD9FF" stop-opacity=".38"/>
-      <stop offset=".55" stop-color="#47B5FF" stop-opacity=".08"/>
-      <stop offset="1" stop-color="#0A57DB" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="mark" x1="494" y1="232" x2="524" y2="792" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".58" stop-color="#F7FBFF"/>
-      <stop offset="1" stop-color="#DDEBFF"/>
-    </linearGradient>
-    <linearGradient id="rim" x1="118" y1="80" x2="894" y2="964" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".34"/>
-      <stop offset=".46" stop-color="#FFFFFF" stop-opacity=".08"/>
-      <stop offset="1" stop-color="#001C53" stop-opacity=".3"/>
-    </linearGradient>
-    <mask id="monogram" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
-      <rect x="266" y="236" width="118" height="554" rx="59" fill="#FFFFFF"/>
-      <ellipse cx="530" cy="446" rx="238" ry="214" fill="#FFFFFF"/>
-      <ellipse cx="554" cy="446" rx="124" ry="106" fill="#000000"/>
-    </mask>
-  </defs>
-  <g clip-path="url(#tile)">
-    <rect width="1024" height="1024" fill="url(#field)"/>
-    <rect width="1024" height="1024" fill="url(#light)"/>
-    <rect width="1024" height="1024" fill="url(#mark)" mask="url(#monogram)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">等距双折线 · 圆弧收尾</title>
+  <circle cx="256" cy="256" r="247" fill="#FAFAF8" stroke="#CDCFD3" stroke-width="6"/>
+  <g fill="none" stroke="#191A1C" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path id="a-e" d="M78.3975 363.6166 L243.8975 76.9622 A25 25 0 0 1 287.1987 101.9622 L221.6987 215.4115 A50 50 0 0 0 308.3013 265.4115 L361.3013 173.6128"/>
+    <path id="f-m" d="M265.0000 240.4115 L318.0000 148.6128 A50 50 0 0 1 404.6025 198.6128 L326.6025 333.7128 A50 50 0 0 1 258.3013 352.0141 L193.3494 314.5141 A25 25 0 0 0 168.3494 357.8154 L233.3013 395.3154 A50 50 0 0 1 251.6025 463.6166"/>
   </g>
-  <rect x="12" y="12" width="1000" height="1000" rx="216" fill="none" stroke="url(#rim)" stroke-width="24"/>
 </svg>
