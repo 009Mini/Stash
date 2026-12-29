@@ -1,4 +1,4 @@
-name: "🔐 拼多多打卡：获取登录状态"
+name: "拼多多打卡：获取登录状态"
 desc: |-
   拼多多打卡：获取登录状态（由 Quantumult X 脚本 pdddk.js v1.2.0 转换，适配最新 Stash TestFlight）
   这是独立的临时采集覆写：只保存登录状态，不执行定时任务。

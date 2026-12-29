@@ -1,4 +1,4 @@
-name: "🦊 WeTalk: 获取登录状态"
+name: "WeTalk: 获取登录状态"
 desc: |-
   WeTalk 获取登录状态（由 Quantumult X 脚本 wetalk.js v1.0.1 转换，适配最新 Stash TestFlight 5.x）
   1. 安装并启用本覆写后，打开 WeTalk App 进入「我的」页，等待余额加载完成

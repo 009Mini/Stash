@@ -1,4 +1,4 @@
-name: "🔐 QQ 音乐签到：获取登录状态"
+name: "QQ 音乐签到：获取登录状态"
 desc: |-
   QQ 音乐签到：获取登录状态（由 Quantumult X 脚本 qqmusic.js v2.0.1 转换，适配最新 Stash TestFlight）
   这是独立的临时采集覆写：只保存登录状态，不执行定时任务。

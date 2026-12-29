@@ -1,4 +1,4 @@
-name: "✅ 中国移动签到：每日任务"
+name: "中国移动签到：每日任务"
 desc: |-
   中国移动签到：每日任务（由 Quantumult X 脚本 cmcc_sign.js v1.0.1 转换，适配最新 Stash TestFlight）
   本覆写只创建定时脚本，不声明 MITM，也不监听任何 App 请求。

@@ -1,4 +1,4 @@
-name: "🧹 滴滴出行净化"
+name: "滴滴出行净化"
 desc: |-
   精简首页、个人中心与钱包中的营销、推荐和冗余模块。
   全部使用 Stash 原生的规则、URL Rewrite 与 response-jq。

@@ -1,4 +1,4 @@
-name: "🦊 PingMe: 每日签到与视频奖励"
+name: "PingMe: 每日签到与视频奖励"
 desc: |-
   PingMe 每日签到与视频奖励（由 Quantumult X 脚本 pingme.js v1.0.1 转换，适配最新 Stash TestFlight 5.x）
   1. 仅定时签到与领取视频奖励：不监听 App 流量，不声明 MITM

@@ -1,7 +1,7 @@
 # 上游：https://github.com/MaYIHEI/paperclip/blob/af0b2841bb2c8cefabcdf577c3a72d8cb44557e5/app/pinduoduo/pinduoduo.js
 # 本覆写不包含内联 JavaScript，脚本由 009Mini/Stash 仓库提供。
 
-name: "🍪 拼多多百亿补贴：获取 Cookie"
+name: "拼多多百亿补贴：获取 Cookie"
 desc: |-
   捕获拼多多百亿补贴会员页的登录 Cookie，并保存为与 Paperclip 百亿补贴打卡脚本兼容的 pinduoduo_cookie。
   这是独立的临时采集覆写：只负责获取 Cookie，不包含每日定时任务。
