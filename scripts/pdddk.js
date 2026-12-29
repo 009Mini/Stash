@@ -77,12 +77,33 @@ function pddSave(state) {
     $persistentStore.write(JSON.stringify(state), PDD_STATE_KEY);
 }
 
+let pddRunNotifications = null;
+
+function pddNotificationsEnabled() {
+    return !(__stashArgs.notify === false || String(__stashArgs.notify).toLowerCase() === 'false');
+}
+
 function pddNotify(title, body) {
-    if (__stashArgs.notify === false || String(__stashArgs.notify).toLowerCase() === 'false') {
-        console.log('[' + PDD_NAME + '] ' + (title || '') + (body ? '\n' + body : ''));
+    const item = { title: String(title || ''), body: String(body || '') };
+    if (!pddNotificationsEnabled()) {
+        console.log('[' + PDD_NAME + '] ' + item.title + (item.body ? '\n' + item.body : ''));
         return;
     }
-    $notification.post(PDD_NAME, String(title || ''), String(body || ''));
+    if (pddRunNotifications) {
+        pddRunNotifications.push(item);
+        return;
+    }
+    $notification.post(PDD_NAME, item.title, item.body);
+}
+
+function pddFlushNotifications(items) {
+    if (!pddNotificationsEnabled() || !items || !items.length) return;
+    if (items.length === 1) {
+        $notification.post(PDD_NAME, items[0].title, items[0].body);
+        return;
+    }
+    const body = items.map(item => '【' + item.title + '】' + (item.body ? '\n' + item.body : '')).join('\n\n');
+    $notification.post(PDD_NAME, '今日任务结果', body);
 }
 
 function pddLog(text) {
@@ -843,13 +864,28 @@ async function pddLightUpCron() {
 
 async function pddCron() {
     pddAuthFailed = false;
-    await pddSignCron();
-    if (pddAuthFailed) return;
+    pddRunNotifications = [];
     try {
-        await pddLightUpCron();
+        await pddSignCron();
+        if (!pddAuthFailed) {
+            try {
+                await pddLightUpCron();
+            } catch (e) {
+                pddLog("消费券点亮异常：" + pddError(e));
+                pddNotify("消费券点亮异常", pddError(e));
+            }
+        }
     } catch (e) {
-        pddLog("消费券点亮异常：" + pddError(e));
-        pddNotify("消费券点亮异常", pddError(e));
+        pddLog("打卡异常：" + pddError(e));
+        pddNotify("打卡异常", pddError(e));
+    } finally {
+        const items = pddRunNotifications || [];
+        pddRunNotifications = null;
+        try {
+            pddFlushNotifications(items);
+        } catch (e) {
+            pddLog("通知发送失败：" + pddError(e));
+        }
     }
 }
 
