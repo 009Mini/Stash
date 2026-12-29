@@ -1,0 +1,113 @@
+name: "闲鱼去广告"
+desc: |-
+  支持 Stash 的闲鱼去广告覆写：拦截开屏、首页、消息、搜索、我的页与详情页广告，
+  去除消息页底部推荐玩家、搜索热词与 AI 推荐模块，并支持精简发布面板。
+  保留闲鱼内置「我的 → 去广告设置」页面；规则、Mock 与 Header Rewrite 使用 Stash 原生能力，
+  复杂响应净化由仓库内脚本处理，不含内联 JavaScript。
+author: |-
+  Hey-sayiwanna
+  009Mini
+homepage: "https://github.com/Hey-sayiwanna/Surge-Modules"
+icon: "https://raw.githubusercontent.com/009Mini/icon/main/apps/xianyu.png"
+category: "去广告"
+date: "2026-12-29 14:05:00"
+version: "10"
+
+arguments-version: 1
+arguments:
+  hide_home_icon_bar:
+    type: switch
+    title: 隐藏首页金刚区图标栏
+    description: 隐藏首页顶部大图标推广区；关闭后恢复显示
+    default: true
+  clean_search:
+    type: switch
+    title: 精简搜索页
+    description: 清理搜索热词、热搜榜、搜索发现与结果页 AI 标签
+    default: true
+  clean_detail_rec:
+    type: switch
+    title: 去详情页底部同类推荐
+    description: 隐藏商品详情页底部「猜你喜欢 / 逛了又逛」
+    default: false
+  clean_my:
+    type: switch
+    title: 精简我的页面
+    description: 去除猜你喜欢、回收推广与闲鱼币卡片
+    default: true
+  clean_publish:
+    type: switch
+    title: 精简发布面板
+    description: 隐藏回收、废品、租房、扫码卖书等非二手入口
+    default: true
+
+rules:
+  - AND,((DOMAIN-SUFFIX,goofish.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+  - AND,((DOMAIN,acs.m.goofish.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+  - AND,((DOMAIN,g-acs.m.goofish.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+  - AND,((DOMAIN,h5.m.goofish.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+  - AND,((IP-CIDR,59.82.113.36/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+  - AND,((IP-CIDR,59.82.9.241/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+  - AND,((IP-CIDR,59.82.121.221/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+  - AND,((IP-CIDR,59.82.9.241/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+  - AND,((IP-CIDR,59.82.121.221/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+  - AND,((IP-CIDR,223.242.32.2/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+  - AND,((IP-CIDR,223.242.32.3/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+  - AND,((IP-CIDR,221.231.83.17/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+  - AND,((IP-CIDR,221.231.83.18/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+  - AND,((IP-CIDR,223.242.32.2/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+  - AND,((IP-CIDR,223.242.32.3/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+  - DOMAIN,amdc.m.goofish.com,REJECT-NO-DROP,pre-matching
+  - DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP,pre-matching
+  - DOMAIN,amdc.alibabachengdun.com,REJECT-NO-DROP,pre-matching
+  - DOMAIN,httpdns.alicdn.com,REJECT-NO-DROP,pre-matching
+  - IP-CIDR,47.246.103.9/32,REJECT-NO-DROP,no-resolve,pre-matching
+  - IP-CIDR,47.246.103.10/32,REJECT-NO-DROP,no-resolve,pre-matching
+  - IP-CIDR,59.82.113.10/32,REJECT-NO-DROP,no-resolve,pre-matching
+  - IP-CIDR,59.82.113.219/32,REJECT-NO-DROP,no-resolve,pre-matching
+  - IP-CIDR,59.82.14.161/32,REJECT-NO-DROP,no-resolve,pre-matching
+  - IP-CIDR,59.82.34.147/32,REJECT-NO-DROP,no-resolve,pre-matching
+  - URL-REGEX,^https?:\/\/(?:\d+\.\d+\.\d+\.\d+|\[[0-9a-fA-F:]+\])(?::\d+)?\/amdc\/mobileDispatch,REJECT-NO-DROP
+  - DOMAIN,adashx.m.taobao.com,REJECT-NO-DROP,pre-matching
+  - DOMAIN,adashxgc.ut.taobao.com,REJECT-NO-DROP,pre-matching
+  - DOMAIN,h-adashx.ut.taobao.com,REJECT-NO-DROP,pre-matching
+  - DOMAIN,fourier.taobao.com,REJECT-NO-DROP,pre-matching
+  - DOMAIN,s-gm.mmstat.com,REJECT-NO-DROP,pre-matching
+  - DOMAIN,gm.mmstat.com,REJECT-NO-DROP,pre-matching
+  - DOMAIN-SUFFIX,goofish.com,DIRECT
+
+http:
+  mitm:
+    - "acs.m.goofish.com"
+    - "g-acs.m.goofish.com"
+    - "h5.m.goofish.com"
+  header-rewrite:
+    - '^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/ request-replace Accept-Encoding gzip'
+    - '^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/ request-del available-dictionary'
+    - '^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/ request-del Available-Dictionary'
+    - '^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/ request-del x-zstd'
+    - '^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/ request-del X-Zstd'
+  mock:
+    - match: '^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:idle\.idleadv\.scene\.restore|idle\.mini\.game\.recommend\.user\.profile)\/'
+      text: '{"api":"","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"}'
+      status-code: 200
+      headers:
+        Content-Type: application/json
+  script:
+    - match: '^https?:\/\/h5\.m\.goofish\.com\/hey-xianyu-settings'
+      name: "Xianyu.clean"
+      type: request
+      timeout: 15
+      argument: '{"home_kk":${args.hide_home_icon_bar|json},"clean_search":${args.clean_search|json},"clean_detail_rec":${args.clean_detail_rec|json},"clean_my":${args.clean_my|json},"clean_pub":${args.clean_publish|json}}'
+    - match: '^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:taobao\.idlecommerce\.splash\.(?:async\.)?ads|taobao\.idlehome\.home\.(?:nextfresh|circle\.list)|taobao\.idle\.local\.home|taobao\.idle\.user\.strategy\.(?:list|get)|idle\.user\.page\.my\.adapter|taobao\.idle\.item\.buy\.feeds|taobao\.idle\.awesome\.detail\.unit|taobao\.idlemtopsearch\.(?:search|search\.shade|item\.search\.activate|search\.activate\.(?:tablist|trendlist)|search\.discover)|taobao\.idle\.ai\.apps\.(?:buyer\.agent\.gray|abtest\.buyer\.assistant\.hit\.check)|taobao\.idlemessage\.(?:super\.top\.session\.query|session\.sync|profile\.notice\.list)|taobao\.idle\.playboy\.recommend|taobao\.idle\.publish\.button\.list)\/'
+      name: "Xianyu.clean"
+      type: response
+      require-body: true
+      max-size: 2097152
+      timeout: 15
+      argument: '{"home_kk":${args.hide_home_icon_bar|json},"clean_search":${args.clean_search|json},"clean_detail_rec":${args.clean_detail_rec|json},"clean_my":${args.clean_my|json},"clean_pub":${args.clean_publish|json}}'
+
+script-providers:
+  "Xianyu.clean":
+    url: "https://raw.githubusercontent.com/009Mini/Stash/main/scripts/xianyu.js"
+    interval: 86400
