@@ -43,7 +43,7 @@
 | 航旅纵横去广告 | `stoverride/Umetrip.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Umetrip.stoverride) | 原生规则与 URL Rewrite，配合仓库内二进制响应脚本 |
 | 淘宝去广告 | `stoverride/Taobao.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Taobao.stoverride) | 原生规则、Header Rewrite 与 Mock，配合仓库内响应脚本；仅保留一个首页图标栏开关 |
 | 知乎去广告 | `stoverride/Zhihu.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Zhihu.stoverride) | 原生规则配合仓库内请求与响应脚本；细分开关继续使用知乎 App 内面板 |
-| 闲鱼去广告 | `stoverride/Xianyu.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Xianyu.stoverride) | 原生规则、Mock 与 Header Rewrite，配合仓库内脚本；保留五个可视化净化开关 |
+| 闲鱼去广告 | `stoverride/Xianyu.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/Xianyu.stoverride) | 保守拦截广告统计，配合 Mock 与仓库内脚本；保留五个可视化净化开关 |
 | 波点音乐 | `stoverride/bodian-music.stoverride` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/bodian-music.stoverride) | 波点音乐会员调试、去广告、下载等 |
 | Spotify | `stoverride/Spotify.stoverride` | Worker 分发 | Spotify 去广告与 Premium 响应改写；实际覆写由部署者管理的 Worker 提供 |
 | 云闪付去广告 | `rules/domain/unionpay-ads.list` | [raw](https://raw.githubusercontent.com/009Mini/Stash/main/rules/domain/unionpay-ads.list) | 独立规则集，按需引用 |
@@ -76,7 +76,7 @@
 
 `1688.stoverride`、`Walmart.stoverride`、`Cainiao.stoverride`、`Poizon.stoverride`、`Dianping.stoverride`、`Umetrip.stoverride`、`Taobao.stoverride`、`Zhihu.stoverride` 由 XinG9 对应模块适配为 Stash 当前语法：规则、URL Rewrite、Header Rewrite、Mock 和二进制模式尽量使用 Stash 原生能力，复杂动态改写统一由 `scripts/` 下的仓内脚本处理。覆写不包含内联 JavaScript，也不在运行时引用 XinG9 仓库地址；仅保留确有实际选择价值的少量可视化参数。
 
-`Xianyu.stoverride` 由 Hey-sayiwanna 的 Hey 闲鱼模块适配为 Stash 当前语法：保留原生规则、Mock 与 Header Rewrite，复杂请求和响应改写由 `scripts/xianyu.js` 处理。覆写不包含内联 JavaScript，也不在运行时引用上游脚本地址；核心净化项已映射为 Stash 可视化参数。
+`Xianyu.stoverride` 由 Hey-sayiwanna 的 Hey 闲鱼模块适配为 Stash 当前语法：为避免影响登录，保守移除了 QUIC 强制拒绝、私有协议单点 IP 与 AMDC/HTTPDNS 拦截，只保留明确的广告统计域名规则；Mock、Header Rewrite 与复杂请求/响应改写由 `scripts/xianyu.js` 处理。覆写不包含内联 JavaScript，也不在运行时引用上游脚本地址；核心净化项已映射为 Stash 可视化参数。
 
 `Unicom.stoverride` 由 Tag36 的中国联通模块适配为 Stash 当前语法：原生规则、URL Rewrite 与四张本地图片 Mock 配合 `scripts/unicom.js`，完整开关继续使用 App 内“我的 → 净化设置”，因此不重复添加覆写参数。签到能力拆为 `Unicom-Capture.stoverride` 与 `Unicom-Checkin.stoverride`，共用 `scripts/unicom_sign.js`。
 
