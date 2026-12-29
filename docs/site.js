@@ -1,6 +1,6 @@
 'use strict';
 
-const categories = { checkin: '签到', clean: '净化', media: '影音', config: '配置' };
+const categories = { checkin: '签到', clean: '去广告', media: '影音', config: '配置' };
 const statuses = { review: '本地草稿，未发布', source: '仅提供原出处', published: '已发布' };
 const rawBase = 'https://raw.githubusercontent.com/009Mini/Stash/main/stoverride/';
 const sourceBase = 'https://github.com/ZenmoFeiShi/Qx/blob/main/';
