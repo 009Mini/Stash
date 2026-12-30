@@ -2,11 +2,11 @@
 
 <h1>Stash 自用配置</h1>
 
-<p>Stash 覆写配置与独立规则集，当前主线是规则分流、代理组和 DNS 实验。</p>
+<p>Stash 覆写配置与独立规则集，配套 Prokept 资源库。</p>
 
 ![Client](https://img.shields.io/badge/Client-Stash-6f42c1?style=flat-square)
 ![Type](https://img.shields.io/badge/Type-Override-2ea44f?style=flat-square)
-![Updated](https://img.shields.io/badge/Updated-2026--12--29-lightgrey?style=flat-square)
+![Updated](https://img.shields.io/badge/Updated-2026--12--30-lightgrey?style=flat-square)
 
 [快速导入](#快速导入) · [内容](#内容) · [目录结构](#目录结构) · [使用说明](#使用说明)
 
@@ -150,8 +150,11 @@ Stash/
 │   ├── qqmusic.js
 │   ├── taobao.js
 │   ├── umetrip.js
+│   ├── unicom.js
+│   ├── unicom_sign.js
 │   ├── walmart.js
 │   ├── wetalk.js
+│   ├── xianyu.js
 │   └── zhihu.js
 ├── workers/
 │   └── spotify-hono/
@@ -186,6 +189,7 @@ Stash/
     ├── Walmart.stoverride
     ├── WeTalk-Capture.stoverride
     ├── WeTalk-Checkin.stoverride
+    ├── Xianyu.stoverride
     ├── Zhihu.stoverride
     ├── bodian-music.stoverride
     └── stash-config-switcher.stoverride
@@ -203,6 +207,7 @@ Stash/
 
 | 日期 | 内容 |
 | --- | --- |
+| 2026-12-30 | Prokept 站点导航加入品牌标识并统一图标样式，刷新 iOS 主屏幕图标缓存 |
 | 2026-12-29 | 拼多多打卡将签到与消费券点亮结果合并为单条通知，Capture 仍即时发送 |
 | 2026-12-29 | 新增拼多多百亿补贴 Cookie 获取覆写与仓内脚本；中国联通签到增加 Cron 可视化参数 |
 | 2026-12-28 | 全量复核覆写规范：修正 Capture 绑定名与缺失的 `name`，移除不稳定的 HTTP 参数展开、无意义的 `max-size` 和正则负向前瞻，同步网页更新时间 |
